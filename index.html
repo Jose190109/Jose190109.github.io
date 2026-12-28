@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jose Amando Tarigan | Portofolio & CV</title>
+  <title>Jose Amando Tarigan | Portofolio &amp; CV</title>
   <meta name="description" content="Portofolio resmi Jose Amando Tarigan - Mahasiswa D3 Teknik Informatika Universitas Sumatera Utara, Media Kreatif, dan Penggiat Teknologi.">
   <meta name="keywords" content="Jose Amando Tarigan, Portofolio, Teknik Informatika USU, Web Developer, Media Kreatif, GBKP KM.8">
   <meta name="author" content="Jose Amando Tarigan">
@@ -27,7 +27,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -36,17 +36,29 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Scroll Reading Progress -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
   <!-- Navigation Bar -->
   <header class="navbar-wrapper">
-    <nav class="navbar container">
+    <nav class="navbar container" aria-label="Navigasi Utama">
       <a href="#home" class="nav-brand">
         <span class="brand-badge">JT</span>
         <span class="brand-text">Jose<span>.dev</span></span>
       </a>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Buka Menu">
-        <i class="fa-solid fa-bars"></i>
-      </button>
+      <div class="nav-controls">
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Ubah mode tema terang atau gelap" title="Ganti Mode Tema (Siang / Malam)">
+          <i class="fa-solid fa-moon" id="themeToggleIcon"></i>
+          <span class="theme-label" id="themeToggleLabel">Malam</span>
+        </button>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Buka Menu" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
 
       <ul class="nav-menu" id="navMenu">
         <li><a href="#home" class="nav-link active">Beranda</a></li>
@@ -66,932 +78,1196 @@
     </nav>
   </header>
 
-  <!-- Hero Section -->
-  <section id="home" class="hero-section">
-    <div class="hero-overlay"></div>
-    <div class="container hero-content">
-      <div class="hero-grid">
-        <div class="hero-text-col">
-          <div class="status-pill">
-            <i class="fa-solid fa-graduation-cap"></i>
-            <span>Mahasiswa D3 Teknik Informatika • USU</span>
-          </div>
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <div class="hero-grid">
+          <div class="hero-text-col">
+            <div class="hero-top-row">
+              <div class="status-pill">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span>Mahasiswa D3 Teknik Informatika &bull; USU</span>
+              </div>
+              <span class="handwritten-note hero-note">~ ditulis &amp; dirangkai sendiri</span>
+            </div>
 
-          <h1 class="hero-title">
-            Halo, Saya <br>
-            <span class="gradient-text">Jose Amando Tarigan</span>
-          </h1>
+            <h1 class="hero-title">
+              Halo, Saya <br>
+              <span class="highlight-name">Jose Amando Tarigan</span>
+            </h1>
 
-          <div class="typing-container">
-            <span class="typing-prefix">Fokus: </span>
-            <span id="typing-text" class="typing-text">Media Kreatif</span>
-            <span class="cursor">&nbsp;</span>
-          </div>
+            <div class="typing-container">
+              <span class="typing-prefix">Fokus:</span>
+              <span id="typing-text" class="typing-text">Media Kreatif</span>
+              <span class="cursor" aria-hidden="true">&nbsp;</span>
+              <button type="button" class="focus-cycle-btn" id="focusCycleBtn" title="Ganti topik fokus secara manual">
+                <i class="fa-solid fa-rotate"></i> Ganti
+              </button>
+            </div>
 
-          <p class="hero-description">
-            Mahasiswa D3 Teknik Informatika di Universitas Sumatera Utara dengan antusiasme pada rekayasa perangkat lunak, pemrograman, media kreatif, dan basis data. Senang berkolaborasi serta aktif dalam pengembangan akademik maupun organisasi kemasyarakatan.
-          </p>
+            <p class="hero-description">
+              Mahasiswa D3 Teknik Informatika di Universitas Sumatera Utara dengan antusiasme pada rekayasa perangkat lunak, pemrograman, media kreatif, dan basis data. Senang berkolaborasi serta aktif dalam pengembangan akademik maupun organisasi kemasyarakatan.
+            </p>
 
-          <div class="hero-actions">
-            <a href="#contact" class="btn btn-primary">
-              <i class="fa-solid fa-envelope"></i> Hubungi Saya
-            </a>
-            <a href="https://github.com/Jose190109" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-              <i class="fa-brands fa-github"></i> GitHub: @Jose190109
-            </a>
-            <button onclick="window.print()" class="btn btn-glass" title="Cetak / Simpan CV Format PDF">
-              <i class="fa-solid fa-file-pdf"></i> Cetak CV
-            </button>
-          </div>
+            <!-- Interactive Quick Focus Chips -->
+            <div class="hero-focus-chips" role="group" aria-label="Pilih topik fokus">
+              <button type="button" class="focus-chip active" data-focus-index="0">Media Kreatif</button>
+              <button type="button" class="focus-chip" data-focus-index="1">D3 TI USU</button>
+              <button type="button" class="focus-chip" data-focus-index="2">Python &amp; C</button>
+              <button type="button" class="focus-chip" data-focus-index="3">Kepemimpinan</button>
+            </div>
 
-          <div class="hero-stats">
-            <div class="stat-card">
-              <i class="fa-solid fa-graduation-cap"></i>
-              <div>
-                <h4>Universitas Sumatera Utara</h4>
-                <p>D3 Teknik Informatika</p>
+            <div class="hero-actions">
+              <a href="#contact" class="btn btn-primary">
+                <i class="fa-solid fa-envelope"></i> Hubungi Saya
+              </a>
+              <a href="https://github.com/Jose190109" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                <i class="fa-brands fa-github"></i> GitHub: @Jose190109
+              </a>
+              <button type="button" id="btnPrintCV" class="btn btn-outline" title="Cetak / Simpan CV Format PDF">
+                <i class="fa-solid fa-file-pdf"></i> Cetak CV
+              </button>
+            </div>
+
+            <div class="hero-stats">
+              <div class="stat-card">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <div>
+                  <h4>Universitas Sumatera Utara</h4>
+                  <p>D3 Teknik Informatika</p>
+                </div>
+              </div>
+              <div class="stat-card">
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                  <h4>Medan, Indonesia</h4>
+                  <p>Jl. Parang Ras No.19</p>
+                </div>
+              </div>
+              <div class="stat-card">
+                <i class="fa-solid fa-users-gear"></i>
+                <div>
+                  <h4>Kepemimpinan</h4>
+                  <p>GBKP KM.8 Medan</p>
+                </div>
               </div>
             </div>
-            <div class="stat-card">
-              <i class="fa-solid fa-location-dot"></i>
-              <div>
-                <h4>Medan, Indonesia</h4>
-                <p>Jl. Parang Ras No.19</p>
-              </div>
-            </div>
-            <div class="stat-card">
-              <i class="fa-solid fa-users-gear"></i>
-              <div>
-                <h4>Kepemimpinan</h4>
-                <p>GBKP KM.8 Medan</p>
-              </div>
-            </div>
           </div>
-        </div>
 
-        <div class="hero-image-col">
-          <div class="profile-card glass-card">
-            <div class="profile-img-wrap">
-              <img src="assets/images/profile.jpg" alt="Foto Profil Jose Amando Tarigan" class="profile-img">
-            </div>
-            <div class="profile-meta">
-              <h3 class="profile-name">Jose Amando Tarigan</h3>
-              <span class="profile-role"><i class="fa-solid fa-laptop-code"></i> D3 Teknik Informatika • USU</span>
+          <!-- Interactive Student/Dev ID Card -->
+          <div class="hero-image-col">
+            <div class="profile-card tactile-card">
+              <div class="profile-card-bar">
+                <span class="card-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </span>
+                <span class="card-code-tag">kartu-profil.txt</span>
+                <div class="profile-tab-switch" role="tablist" aria-label="Tampilan kartu profil">
+                  <button type="button" class="profile-tab active" data-profile-tab="photo" role="tab" aria-selected="true">Foto</button>
+                  <button type="button" class="profile-tab" data-profile-tab="card" role="tab" aria-selected="false">Catatan</button>
+                </div>
+              </div>
+
+              <div class="profile-panel active" id="profilePanelPhoto">
+                <div class="profile-img-wrap">
+                  <img src="assets/images/profile.jpg" alt="Foto Profil Jose Amando Tarigan" class="profile-img">
+                  <span class="polaroid-stamp">Medan &bull; 2026</span>
+                </div>
+                <div class="profile-meta">
+                  <h3 class="profile-name">Jose Amando Tarigan</h3>
+                  <span class="profile-role"><i class="fa-solid fa-laptop-code"></i> D3 Teknik Informatika &bull; USU</span>
+                  <div class="profile-mini-actions">
+                    <button type="button" class="mini-chip-btn copy-btn" data-copy="josetarigan29@gmail.com">
+                      <i class="fa-regular fa-copy"></i> Salin Email
+                    </button>
+                    <a href="#projects" class="mini-chip-btn">
+                      <i class="fa-solid fa-terminal"></i> Coba Demo Kode
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="profile-panel" id="profilePanelCard" hidden>
+                <div class="dev-notebook">
+                  <div class="notebook-line">
+                    <span class="nb-key">Nama</span>
+                    <span class="nb-val">Jose Amando Tarigan</span>
+                  </div>
+                  <div class="notebook-line">
+                    <span class="nb-key">Kampus</span>
+                    <span class="nb-val">Fasilkom-TI, USU Medan</span>
+                  </div>
+                  <div class="notebook-line">
+                    <span class="nb-key">Jam Lokal</span>
+                    <span class="nb-val" id="medanClock">--:-- WIB</span>
+                  </div>
+                  <div class="notebook-line">
+                    <span class="nb-key">Fokus Belajar</span>
+                    <span class="nb-val">Python, C, HTML, Basis Data</span>
+                  </div>
+                  <div class="notebook-line">
+                    <span class="nb-key">Organisasi</span>
+                    <span class="nb-val">Remaja GBKP KM.8 Medan</span>
+                  </div>
+                  <div class="notebook-line">
+                    <span class="nb-key">Hobi</span>
+                    <span class="nb-val">Futsal &amp; Mini Soccer</span>
+                  </div>
+                </div>
+                <p class="handwritten-note card-quote">
+                  &ldquo;Belajar pelan-pelan dari dasar, yang penting paham logikanya dan konsisten bikin karya.&rdquo;
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- About Section -->
-  <section id="about" class="section about-section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag"><i class="fa-solid fa-user"></i> Profil Diri</span>
-        <h2 class="section-title">Tentang <span class="gradient-text">Jose Amando</span></h2>
-        <p class="section-subtitle">Mengenal lebih dekat dedikasi, minat, serta kepribadian saya dalam dunia teknologi & organisasi.</p>
-      </div>
+    <!-- About Section -->
+    <section id="about" class="section about-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fa-solid fa-user"></i> Profil Diri</span>
+          <h2 class="section-title">Tentang <span class="accent-underline">Jose Amando</span></h2>
+          <p class="section-subtitle">Mengenal lebih dekat dedikasi, minat, serta kepribadian saya dalam dunia teknologi &amp; organisasi.</p>
+        </div>
 
-      <div class="about-grid">
-        <div class="about-card glass-card main-bio">
-          <div class="bio-header">
-            <div class="bio-icon"><i class="fa-solid fa-quote-left"></i></div>
-            <h3>Profil Singkat</h3>
+        <div class="about-grid">
+          <div class="about-card tactile-card main-bio">
+            <div class="bio-header">
+              <div class="bio-icon"><i class="fa-solid fa-quote-left"></i></div>
+              <div>
+                <h3>Profil Singkat</h3>
+                <span class="handwritten-note">catatan pribadi tentang perjalanan belajar</span>
+              </div>
+            </div>
+            <p class="bio-text">
+              Saya adalah Mahasiswa <strong>D3 Teknik Informatika di Universitas Sumatera Utara (USU)</strong> yang memiliki rasa ingin tahu tinggi dan ketertarikan untuk terus mempelajari kemajuan teknologi, rekayasa perangkat lunak, perangkat keras, pemrograman komputer, serta pengelolaan basis data.
+            </p>
+            <p class="bio-text">
+              Memiliki kemampuan komunikasi dan kerja sama tim yang baik, mudah beradaptasi dalam lingkungan yang dinamis, serta senantiasa aktif mengembangkan potensi diri baik melalui kegiatan akademik perkuliahan maupun pengalaman kepemimpinan di organisasi.
+            </p>
+
+            <div class="traits-grid">
+              <div class="trait-item">
+                <i class="fa-solid fa-brain"></i>
+                <div>
+                  <strong>Rasa Ingin Tahu Tinggi</strong>
+                  <span>Cepat memahami konsep &amp; teknologi baru</span>
+                </div>
+              </div>
+              <div class="trait-item">
+                <i class="fa-solid fa-comments"></i>
+                <div>
+                  <strong>Komunikasi &amp; Kolaborasi</strong>
+                  <span>Mampu bekerja sinergis dalam kelompok</span>
+                </div>
+              </div>
+              <div class="trait-item">
+                <i class="fa-solid fa-shuffle"></i>
+                <div>
+                  <strong>Adaptif &amp; Fleksibel</strong>
+                  <span>Mudah menyesuaikan diri dalam berbagai situasi</span>
+                </div>
+              </div>
+              <div class="trait-item">
+                <i class="fa-solid fa-lightbulb"></i>
+                <div>
+                  <strong>Kreatif &amp; Inovatif</strong>
+                  <span>Menghasilkan ide visual dan media komunikatif</span>
+                </div>
+              </div>
+            </div>
           </div>
-          <p class="bio-text">
-            Saya adalah Mahasiswa <strong>D3 Teknik Informatika di Universitas Sumatera Utara (USU)</strong> yang memiliki rasa ingin tahu tinggi dan ketertarikan untuk terus mempelajari kemajuan teknologi, rekayasa perangkat lunak, perangkat keras, pemrograman komputer, serta pengelolaan basis data.
-          </p>
-          <p class="bio-text">
-            Memiliki kemampuan komunikasi dan kerja sama tim yang baik, mudah beradaptasi dalam lingkungan yang dinamis, serta senantiasa aktif mengembangkan potensi diri baik melalui kegiatan akademik perkuliahan maupun pengalaman kepemimpinan di organisasi.
-          </p>
-          
-          <div class="traits-grid">
-            <div class="trait-item">
-              <i class="fa-solid fa-brain"></i>
-              <div>
-                <strong>Rasa Ingin Tahu Tinggi</strong>
-                <span>Cepat memahami konsep & teknologi baru</span>
-              </div>
+
+          <div class="about-sidebar">
+            <div class="tactile-card info-card">
+              <h3 class="card-heading"><i class="fa-solid fa-address-card"></i> Informasi Kontak</h3>
+              <ul class="info-list">
+                <li>
+                  <span class="info-label"><i class="fa-solid fa-envelope"></i> Email</span>
+                  <div class="info-val-row">
+                    <a href="mailto:josetarigan29@gmail.com" class="info-val">josetarigan29@gmail.com</a>
+                    <button type="button" class="inline-copy-btn copy-btn" data-copy="josetarigan29@gmail.com" title="Salin Email" aria-label="Salin Email">
+                      <i class="fa-regular fa-copy"></i>
+                    </button>
+                  </div>
+                </li>
+                <li>
+                  <span class="info-label"><i class="fa-solid fa-phone"></i> Telepon / WA</span>
+                  <div class="info-val-row">
+                    <a href="https://wa.me/6282184095954" target="_blank" rel="noopener noreferrer" class="info-val">+62 821-8409-5954</a>
+                    <button type="button" class="inline-copy-btn copy-btn" data-copy="+6282184095954" title="Salin Nomor Telepon" aria-label="Salin Nomor Telepon">
+                      <i class="fa-regular fa-copy"></i>
+                    </button>
+                  </div>
+                </li>
+                <li>
+                  <span class="info-label"><i class="fa-brands fa-instagram"></i> Instagram</span>
+                  <a href="https://instagram.com/josetrg_19" target="_blank" rel="noopener noreferrer" class="info-val">@josetrg_19</a>
+                </li>
+                <li>
+                  <span class="info-label"><i class="fa-brands fa-github"></i> GitHub</span>
+                  <a href="https://github.com/Jose190109" target="_blank" rel="noopener noreferrer" class="info-val">Jose190109</a>
+                </li>
+                <li>
+                  <span class="info-label"><i class="fa-solid fa-map-pin"></i> Alamat</span>
+                  <span class="info-val">Jl. Parang Ras No.19, Medan</span>
+                </li>
+              </ul>
             </div>
-            <div class="trait-item">
-              <i class="fa-solid fa-comments"></i>
-              <div>
-                <strong>Komunikasi & Kolaborasi</strong>
-                <span>Mampu bekerja sinergis dalam kelompok</span>
+
+            <div class="tactile-card language-card">
+              <h3 class="card-heading"><i class="fa-solid fa-language"></i> Kemampuan Bahasa</h3>
+              <div class="lang-item">
+                <div class="lang-info">
+                  <span>Bahasa Indonesia</span>
+                  <span class="lang-badge badge-active">Fasih (Native)</span>
+                </div>
+                <div class="progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Kemampuan Bahasa Indonesia 100%">
+                  <div class="progress-fill" data-width="100"></div>
+                </div>
               </div>
-            </div>
-            <div class="trait-item">
-              <i class="fa-solid fa-shuffle"></i>
-              <div>
-                <strong>Adaptif & Fleksibel</strong>
-                <span>Mudah menyesuaikan diri dalam berbagai situasi</span>
-              </div>
-            </div>
-            <div class="trait-item">
-              <i class="fa-solid fa-lightbulb"></i>
-              <div>
-                <strong>Kreatif & Inovatif</strong>
-                <span>Menghasilkan ide visual dan media komunikatif</span>
+              <div class="lang-item">
+                <div class="lang-info">
+                  <span>Bahasa Inggris</span>
+                  <span class="lang-badge badge-learning">Pasif (Dasar &amp; Teknis)</span>
+                </div>
+                <div class="progress-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Kemampuan Bahasa Inggris 60%">
+                  <div class="progress-fill" data-width="60"></div>
+                </div>
               </div>
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="about-sidebar">
-          <div class="glass-card info-card">
-            <h3 class="card-heading"><i class="fa-solid fa-address-card"></i> Informasi Kontak</h3>
-            <ul class="info-list">
+    <!-- Education Section -->
+    <section id="education" class="section education-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fa-solid fa-graduation-cap"></i> Riwayat Studi</span>
+          <h2 class="section-title">Latar Belakang <span class="accent-underline">Pendidikan</span></h2>
+          <p class="section-subtitle">Jejak pendidikan formal yang membentuk kompetensi logika dan teknologi saya.</p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-marker">
+              <i class="fa-solid fa-university"></i>
+            </div>
+            <div class="timeline-content tactile-card">
+              <div class="timeline-header">
+                <span class="timeline-period">2026 (Sedang Menempuh)</span>
+                <span class="tag-badge">Pendidikan Tinggi</span>
+              </div>
+              <h3 class="timeline-title">D3 Teknik Informatika</h3>
+              <h4 class="timeline-place">Universitas Sumatera Utara (USU), Medan</h4>
+              <p class="timeline-desc">
+                Fokus mendalami dasar ilmu komputer, pemrograman (Python, C, HTML), arsitektur komputer, algoritma dasar, sistem basis data, serta kesiapan implementasi perangkat lunak dan perangkat keras dalam dunia industri nyata.
+              </p>
+              <div class="timeline-chips">
+                <span>Algoritma &amp; Pemrograman</span>
+                <span>Sistem Basis Data</span>
+                <span>Arsitektur Komputer</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-marker">
+              <i class="fa-solid fa-school"></i>
+            </div>
+            <div class="timeline-content tactile-card">
+              <div class="timeline-header">
+                <span class="timeline-period">2023 &ndash; 2026</span>
+                <span class="tag-badge">Sekolah Menengah Atas</span>
+              </div>
+              <h3 class="timeline-title">Pendidikan Menengah Atas</h3>
+              <h4 class="timeline-place">SMA S Katolik Budi Murni 2 Medan</h4>
+              <p class="timeline-desc">
+                Menyelesaikan pendidikan tingkat menengah dengan penguatan kemampuan akademis, logika berpikir kritis, keterlibatan aktif dalam kepanitiaan, serta penanaman karakter kepemimpinan dan disiplin.
+              </p>
+              <div class="timeline-chips">
+                <span>Logika Berpikir Kritis</span>
+                <span>Kepanitiaan Sekolah</span>
+                <span>Disiplin &amp; Karakter</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Organization Experience Section -->
+    <section id="experience" class="section experience-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fa-solid fa-users"></i> Pengalaman Nyata</span>
+          <h2 class="section-title">Pengalaman <span class="accent-underline">Organisasi</span></h2>
+          <p class="section-subtitle">Peran kepemimpinan dan dedikasi pelayanan di Immanuel GBKP KM.8 Medan. Pilih periode atau buka catatan refleksi di tiap kartu.</p>
+        </div>
+
+        <!-- Interactive Role Filter Stepper -->
+        <div class="exp-stepper" role="tablist" aria-label="Pilih periode organisasi">
+          <button type="button" class="exp-step-btn active" data-exp-target="all">Semua Periode (2022&ndash;2025)</button>
+          <button type="button" class="exp-step-btn" data-exp-target="2024-2025">2024&ndash;2025 &bull; Ketua Pembinaan</button>
+          <button type="button" class="exp-step-btn" data-exp-target="2023-2024">2023&ndash;2024 &bull; Ketua Sektor</button>
+          <button type="button" class="exp-step-btn" data-exp-target="2022-2023">2022&ndash;2023 &bull; Sekretaris</button>
+        </div>
+
+        <div class="experience-grid">
+          <!-- Periode 1: 2024 - 2025 -->
+          <article class="exp-card tactile-card highlight-card" data-exp-period="2024-2025">
+            <div class="exp-badge-row">
+              <span class="exp-year"><i class="fa-regular fa-calendar"></i> 2024 &ndash; 2025</span>
+              <span class="exp-status">Ketua Pembinaan</span>
+            </div>
+            <h3 class="exp-role">Ketua Pembinaan Remaja</h3>
+            <h4 class="exp-org"><i class="fa-solid fa-church"></i> Immanuel GBKP KM.8 MEDAN</h4>
+            <ul class="exp-tasks">
               <li>
-                <span class="info-label"><i class="fa-solid fa-envelope"></i> Email</span>
-                <a href="mailto:josetarigan29@gmail.com" class="info-val">josetarigan29@gmail.com</a>
+                <i class="fa-solid fa-circle-check"></i>
+                <span><strong>Manajemen Data Anggota:</strong> Mendata anggota remaja dengan sistematis, rapi, dan terstruktur guna akurasi pelaporan organisasi.</span>
               </li>
               <li>
-                <span class="info-label"><i class="fa-solid fa-phone"></i> Telepon / WA</span>
-                <a href="https://wa.me/6282184095954" target="_blank" class="info-val">+62 821-8409-5954</a>
+                <i class="fa-solid fa-circle-check"></i>
+                <span><strong>Pembentukan Karakter:</strong> Menginisiasi sesi bimbingan dan kegiatan positif untuk membangun moral serta karakter remaja yang tangguh.</span>
               </li>
               <li>
-                <span class="info-label"><i class="fa-brands fa-instagram"></i> Instagram</span>
-                <a href="https://instagram.com/josetrg_19" target="_blank" class="info-val">@josetrg_19</a>
-              </li>
-              <li>
-                <span class="info-label"><i class="fa-brands fa-github"></i> GitHub</span>
-                <a href="https://github.com/Jose190109" target="_blank" class="info-val">Jose190109</a>
-              </li>
-              <li>
-                <span class="info-label"><i class="fa-solid fa-map-pin"></i> Alamat</span>
-                <span class="info-val">Jl. Parang Ras No.19, Medan</span>
+                <i class="fa-solid fa-circle-check"></i>
+                <span><strong>Koordinasi Mingguan:</strong> Mengatur, mengawasi, dan memimpin jalannya seluruh kegiatan mingguan agar terlaksana dengan sukses dan berkualitas.</span>
               </li>
             </ul>
+            <div class="exp-reflection">
+              <button type="button" class="exp-note-toggle" aria-expanded="false">
+                <i class="fa-regular fa-note-sticky"></i> Lihat Pelajaran Utama
+              </button>
+              <p class="exp-note-body" hidden>
+                Belajar langsung bagaimana mengelola puluhan remaja, menjaga komunikasi lintas pengurus, dan memastikan kegiatan mingguan tetap konsisten berjalan.
+              </p>
+            </div>
+          </article>
+
+          <!-- Periode 2: 2023 - 2024 -->
+          <article class="exp-card tactile-card" data-exp-period="2023-2024">
+            <div class="exp-badge-row">
+              <span class="exp-year"><i class="fa-regular fa-calendar"></i> 2023 &ndash; 2024</span>
+              <span class="exp-status">Ketua Sektor</span>
+            </div>
+            <h3 class="exp-role">Ketua Sektor Remaja</h3>
+            <h4 class="exp-org"><i class="fa-solid fa-church"></i> Immanuel GBKP KM.8 MEDAN</h4>
+            <ul class="exp-tasks">
+              <li>
+                <i class="fa-solid fa-circle-check"></i>
+                <span><strong>Optimalisasi Kinerja Tim:</strong> Membangun kebersamaan, motivasi, serta kinerja para pengurus remaja sektor agar bekerja secara efektif.</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-circle-check"></i>
+                <span><strong>Eksekusi Program Kerja:</strong> Menjalankan dan merealisasikan program-program yang telah disusun bersama dengan penuh tanggung jawab.</span>
+              </li>
+            </ul>
+            <div class="exp-reflection">
+              <button type="button" class="exp-note-toggle" aria-expanded="false">
+                <i class="fa-regular fa-note-sticky"></i> Lihat Pelajaran Utama
+              </button>
+              <p class="exp-note-body" hidden>
+                Mengasah kepekaan terhadap dinamika tim kecil, membagi peran sesuai kekuatan tiap anggota, dan menuntaskan target program kerja bersama.
+              </p>
+            </div>
+          </article>
+
+          <!-- Periode 3: 2022 - 2023 -->
+          <article class="exp-card tactile-card" data-exp-period="2022-2023">
+            <div class="exp-badge-row">
+              <span class="exp-year"><i class="fa-regular fa-calendar"></i> 2022 &ndash; 2023</span>
+              <span class="exp-status">Sekretaris Organisasi</span>
+            </div>
+            <h3 class="exp-role">Sekretaris Pembinaan Remaja</h3>
+            <h4 class="exp-org"><i class="fa-solid fa-church"></i> Immanuel GBKP KM.8 MEDAN</h4>
+            <ul class="exp-tasks">
+              <li>
+                <i class="fa-solid fa-circle-check"></i>
+                <span><strong>Tata Kelola Arsip &amp; Data:</strong> Mengelola data registrasi kehadiran anggota remaja secara tertata dan akuntabel.</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-circle-check"></i>
+                <span><strong>Dukungan Pembinaan:</strong> Membantu perancangan modul kegiatan pembinaan karakter bagi remaja.</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-circle-check"></i>
+                <span><strong>Notulensi &amp; Penjadwalan:</strong> Mengatur jadwal kegiatan rutin mingguan dan menyusun dokumentasi acara.</span>
+              </li>
+            </ul>
+            <div class="exp-reflection">
+              <button type="button" class="exp-note-toggle" aria-expanded="false">
+                <i class="fa-regular fa-note-sticky"></i> Lihat Pelajaran Utama
+              </button>
+              <p class="exp-note-body" hidden>
+                Fondasi kedisiplinan administrasi: membiasakan pencatatan rapat yang jelas, arsip absensi terstruktur, dan jadwal yang transparan untuk tim.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section skills-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fa-solid fa-sliders"></i> Kompetensi</span>
+          <h2 class="section-title">Keahlian &amp; <span class="accent-underline">Tools</span></h2>
+          <p class="section-subtitle">Kombinasi kemampuan teknis, perangkat produktivitas, serta karakter interpersonal. Klik kartu mana saja untuk melihat catatan penerapannya.</p>
+        </div>
+
+        <!-- Skills Controls: Search + Filter -->
+        <div class="skills-toolbar">
+          <div class="skills-search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="skillSearchInput" placeholder="Cari keahlian (contoh: Python, Canva, Excel)..." aria-label="Cari keahlian">
           </div>
 
-          <div class="glass-card language-card">
-            <h3 class="card-heading"><i class="fa-solid fa-language"></i> Kemampuan Bahasa</h3>
-            <div class="lang-item">
-              <div class="lang-info">
-                <span>Bahasa Indonesia</span>
-                <span class="lang-badge badge-active">Fasih (Native)</span>
+          <div class="skills-filter" role="group" aria-label="Filter kategori keahlian">
+            <button type="button" class="filter-btn active" data-filter="all">Semua <span class="filter-count">11</span></button>
+            <button type="button" class="filter-btn" data-filter="hard">Hard Skills <span class="filter-count">3</span></button>
+            <button type="button" class="filter-btn" data-filter="soft">Soft Skills <span class="filter-count">3</span></button>
+            <button type="button" class="filter-btn" data-filter="tools">Software &amp; Tools <span class="filter-count">4</span></button>
+            <button type="button" class="filter-btn" data-filter="hobby">Hobi &amp; Olahraga <span class="filter-count">1</span></button>
+          </div>
+        </div>
+
+        <p class="skills-empty-msg" id="skillsEmptyMsg" hidden>
+          Tidak ada keahlian yang cocok dengan kata kunci tersebut. Coba hapus kata kunci atau pilih kategori lain.
+        </p>
+
+        <div class="skills-grid" id="skillsGrid">
+          <!-- Python -->
+          <div class="skill-card tactile-card" data-category="hard" tabindex="0">
+            <div class="skill-icon">
+              <i class="fa-brands fa-python"></i>
+            </div>
+            <div class="skill-info">
+              <div class="skill-title-row">
+                <h4>Python Language</h4>
+                <span class="level-pill">Dasar</span>
               </div>
-              <div class="progress-bar">
-                <div class="progress-fill" style="width: 100%;"></div>
+              <p>Sintaks, struktur kontrol, operasi string, logika matematika, dan kalkulator diskon.</p>
+              <div class="skill-tags">
+                <span>Logika Kondisional</span>
+                <span>Operasi String</span>
+                <span>Kalkulator Terminal</span>
               </div>
-            </div>
-            <div class="lang-item">
-              <div class="lang-info">
-                <span>Bahasa Inggris</span>
-                <span class="lang-badge badge-learning">Pasif (Dasar & Teknis)</span>
-              </div>
-              <div class="progress-bar">
-                <div class="progress-fill" style="width: 60%;"></div>
+              <div class="skill-note" hidden>
+                <strong>Catatan praktik:</strong> Dipakai untuk membuat program kasir diskon bertingkat &amp; konverter ASCII/Biner/Hex di tugas praktikum.
               </div>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Education Section -->
-  <section id="education" class="section education-section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag"><i class="fa-solid fa-graduation-cap"></i> Riwayat Studi</span>
-        <h2 class="section-title">Latar Belakang <span class="gradient-text">Pendidikan</span></h2>
-        <p class="section-subtitle">Jejak pendidikan formal yang membentuk kompetensi logika dan teknologi saya.</p>
-      </div>
-
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-marker">
-            <i class="fa-solid fa-university"></i>
-          </div>
-          <div class="timeline-content glass-card">
-            <div class="timeline-header">
-              <span class="timeline-period">2026 (Sedang Menempuh)</span>
-              <span class="tag-badge">Pendidikan Tinggi</span>
+          <!-- C Language -->
+          <div class="skill-card tactile-card" data-category="hard" tabindex="0">
+            <div class="skill-icon">
+              <i class="fa-solid fa-c"></i>
             </div>
-            <h3 class="timeline-title">D3 Teknik Informatika</h3>
-            <h4 class="timeline-place">Universitas Sumatera Utara (USU), Medan</h4>
-            <p class="timeline-desc">
-              Fokus mendalami dasar ilmu komputer, pemrograman (Python, C, HTML), arsitektur komputer, algoritma dasar, sistem basis data, serta kesiapan implementasi perangkat lunak dan perangkat keras dalam dunia industri nyata.
-            </p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-marker">
-            <i class="fa-solid fa-school"></i>
-          </div>
-          <div class="timeline-content glass-card">
-            <div class="timeline-header">
-              <span class="timeline-period">2023 – 2026</span>
-              <span class="tag-badge">Sekolah Menengah Atas</span>
-            </div>
-            <h3 class="timeline-title">Pendidikan Menengah Atas</h3>
-            <h4 class="timeline-place">SMA S Katolik Budi Murni 2 Medan</h4>
-            <p class="timeline-desc">
-              Menyelesaikan pendidikan tingkat menengah dengan penguatan kemampuan akademis, logika berpikir kritis, keterlibatan aktif dalam kepanitiaan, serta penanaman karakter kepemimpinan dan disiplin.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Organization Experience Section -->
-  <section id="experience" class="section experience-section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag"><i class="fa-solid fa-users"></i> Pengalaman Nyata</span>
-        <h2 class="section-title">Pengalaman <span class="gradient-text">Organisasi</span></h2>
-        <p class="section-subtitle">Peran kepemimpinan dan dedikasi pelayanan di Immanuel GBKP KM.8 Medan.</p>
-      </div>
-
-      <div class="experience-grid">
-        <!-- Periode 1: 2024 - 2025 -->
-        <div class="exp-card glass-card highlight-card">
-          <div class="exp-badge-row">
-            <span class="exp-year"><i class="fa-regular fa-calendar"></i> 2024 – 2025</span>
-            <span class="exp-status">Ketua Pembinaan</span>
-          </div>
-          <h3 class="exp-role">Ketua Pembinaan Remaja</h3>
-          <h4 class="exp-org"><i class="fa-solid fa-church"></i> Immanuel GBKP KM.8 MEDAN</h4>
-          <ul class="exp-tasks">
-            <li>
-              <i class="fa-solid fa-circle-check"></i>
-              <span><strong>Manajemen Data Anggota:</strong> Mendata anggota remaja dengan sistematis, rapi, dan terstruktur guna akurasi pelaporan organisasi.</span>
-            </li>
-            <li>
-              <i class="fa-solid fa-circle-check"></i>
-              <span><strong>Pembentukan Karakter:</strong> Menginisiasi sesi bimbingan dan kegiatan positif untuk membangun moral serta karakter remaja yang tangguh.</span>
-            </li>
-            <li>
-              <i class="fa-solid fa-circle-check"></i>
-              <span><strong>Koordinasi Mingguan:</strong> Mengatur, mengawasi, dan memimpin jalannya seluruh kegiatan mingguan agar terlaksana dengan sukses dan berkualitas.</span>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Periode 2: 2023 - 2024 -->
-        <div class="exp-card glass-card">
-          <div class="exp-badge-row">
-            <span class="exp-year"><i class="fa-regular fa-calendar"></i> 2023 – 2024</span>
-            <span class="exp-status">Ketua Sektor</span>
-          </div>
-          <h3 class="exp-role">Ketua Sektor Remaja</h3>
-          <h4 class="exp-org"><i class="fa-solid fa-church"></i> Immanuel GBKP KM.8 MEDAN</h4>
-          <ul class="exp-tasks">
-            <li>
-              <i class="fa-solid fa-circle-check"></i>
-              <span><strong>Optimalisasi Kinerja Tim:</strong> Membangun kebersamaan, motivasi, serta kinerja para pengurus remaja sektor agar bekerja secara efektif.</span>
-            </li>
-            <li>
-              <i class="fa-solid fa-circle-check"></i>
-              <span><strong>Eksekusi Program Kerja:</strong> Menjalankan dan merealisasikan program-program yang telah disusun bersama dengan penuh tanggung jawab.</span>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Periode 3: 2022 - 2023 -->
-        <div class="exp-card glass-card">
-          <div class="exp-badge-row">
-            <span class="exp-year"><i class="fa-regular fa-calendar"></i> 2022 – 2023</span>
-            <span class="exp-status">Sekretaris Organisasi</span>
-          </div>
-          <h3 class="exp-role">Sekretaris Pembinaan Remaja</h3>
-          <h4 class="exp-org"><i class="fa-solid fa-church"></i> Immanuel GBKP KM.8 MEDAN</h4>
-          <ul class="exp-tasks">
-            <li>
-              <i class="fa-solid fa-circle-check"></i>
-              <span><strong>Tata Kelola Arsip & Data:</strong> Mengelola data registrasi kehadiran anggota remaja secara tertata dan akuntabel.</span>
-            </li>
-            <li>
-              <i class="fa-solid fa-circle-check"></i>
-              <span><strong>Dukungan Pembinaan:</strong> Membantu perancangan modul kegiatan pembinaan karakter bagi remaja.</span>
-            </li>
-            <li>
-              <i class="fa-solid fa-circle-check"></i>
-              <span><strong>Notulensi & Penjadwalan:</strong> Mengatur jadwal kegiatan rutin mingguan dan menyusun dokumentasi acara.</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Skills Section -->
-  <section id="skills" class="section skills-section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag"><i class="fa-solid fa-sliders"></i> Kompetensi</span>
-        <h2 class="section-title">Keahlian & <span class="gradient-text">Tools</span></h2>
-        <p class="section-subtitle">Kombinasi kemampuan teknis, perangkat produktivitas, serta karakter interpersonal.</p>
-      </div>
-
-      <!-- Skills Category Tabs -->
-      <div class="skills-filter">
-        <button class="filter-btn active" data-filter="all">Semua</button>
-        <button class="filter-btn" data-filter="hard">Hard Skills</button>
-        <button class="filter-btn" data-filter="soft">Soft Skills</button>
-        <button class="filter-btn" data-filter="tools">Software & Tools</button>
-        <button class="filter-btn" data-filter="hobby">Hobi & Olahraga</button>
-      </div>
-
-      <div class="skills-grid">
-        <!-- Python -->
-        <div class="skill-card glass-card" data-category="hard">
-          <div class="skill-icon python-icon">
-            <i class="fa-brands fa-python"></i>
-          </div>
-          <div class="skill-info">
-            <div class="skill-title-row">
-              <h4>Python Language</h4>
-              <span class="level-pill">Dasar</span>
-            </div>
-            <p>Sintaks, struktur kontrol, operasi string, logika matematika, dan kalkulator diskon.</p>
-            <div class="skill-tags">
-              <span>Logika Kondisional</span>
-              <span>Operasi String</span>
-              <span>Kalkulator Terminal</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- C Language -->
-        <div class="skill-card glass-card" data-category="hard">
-          <div class="skill-icon c-icon">
-            <i class="fa-solid fa-c"></i>
-          </div>
-          <div class="skill-info">
-            <div class="skill-title-row">
-              <h4>C Language</h4>
-              <span class="level-pill">Dasar</span>
-            </div>
-            <p>Pemrograman prosedural, logika algoritma, input/output, dan tipe data dasar.</p>
-            <div class="skill-tags">
-              <span>Prosedural</span>
-              <span>Tipe Data & Array</span>
-              <span>Algoritma Dasar</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- HTML Language -->
-        <div class="skill-card glass-card" data-category="hard">
-          <div class="skill-icon html-icon">
-            <i class="fa-brands fa-html5"></i>
-          </div>
-          <div class="skill-info">
-            <div class="skill-title-row">
-              <h4>HTML Language</h4>
-              <span class="level-pill">Dasar</span>
-            </div>
-            <p>Struktur semantik web, elemen formulir, tabel, dan penyusunan halaman web portofolio.</p>
-            <div class="skill-tags">
-              <span>Struktur Semantik</span>
-              <span>Formulir & Tabel</span>
-              <span>GitHub Pages</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Canva -->
-        <div class="skill-card glass-card" data-category="tools">
-          <div class="skill-icon canva-icon">
-            <i class="fa-solid fa-paintbrush"></i>
-          </div>
-          <div class="skill-info">
-            <div class="skill-title-row">
-              <h4>Canva</h4>
-              <span class="level-pill">Media Kreatif</span>
-            </div>
-            <p>Desain visual, poster kegiatan organisasi, konten sosial media, dan layout presentasi.</p>
-            <div class="skill-tags">
-              <span>Poster Acara</span>
-              <span>Konten Sosial Media</span>
-              <span>Desain Presentasi</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Microsoft Excel -->
-        <div class="skill-card glass-card" data-category="tools">
-          <div class="skill-icon excel-icon">
-            <i class="fa-solid fa-file-excel"></i>
-          </div>
-          <div class="skill-info">
-            <div class="skill-title-row">
-              <h4>Microsoft Excel</h4>
-              <span class="level-pill">Pengolahan Data</span>
-            </div>
-            <p>Tabel rekapitulasi data anggota, formula dasar, pengurutan, dan administrasi laporan.</p>
-            <div class="skill-tags">
-              <span>Rekapitulasi Anggota</span>
-              <span>Formula Dasar</span>
-              <span>Tabel Laporan</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Microsoft Word -->
-        <div class="skill-card glass-card" data-category="tools">
-          <div class="skill-icon word-icon">
-            <i class="fa-solid fa-file-word"></i>
-          </div>
-          <div class="skill-info">
-            <div class="skill-title-row">
-              <h4>Microsoft Word</h4>
-              <span class="level-pill">Dokumentasi</span>
-            </div>
-            <p>Penyusunan surat resmi organisasi, proposal kegiatan mingguan, dan laporan kegiatan.</p>
-            <div class="skill-tags">
-              <span>Surat Resmi</span>
-              <span>Proposal Acara</span>
-              <span>Laporan Pertanggungjawaban</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- VS Code & Code::Blocks -->
-        <div class="skill-card glass-card" data-category="tools">
-          <div class="skill-icon ide-icon">
-            <i class="fa-solid fa-terminal"></i>
-          </div>
-          <div class="skill-info">
-            <div class="skill-title-row">
-              <h4>VS Code & Code::Blocks</h4>
-              <span class="level-pill">IDE & Editor</span>
-            </div>
-            <p>Code editing, debugging program C & Python, manajemen file proyek & ekstensi modern.</p>
-            <div class="skill-tags">
-              <span>Code Editing</span>
-              <span>Debugging Program</span>
-              <span>Git & Terminal</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Soft Skill: Komunikasi -->
-        <div class="skill-card glass-card" data-category="soft">
-          <div class="skill-icon comm-icon">
-            <i class="fa-solid fa-bullhorn"></i>
-          </div>
-          <div class="skill-info">
-            <div class="skill-title-row">
-              <h4>Komunikasi Efektif</h4>
-              <span class="level-pill">Soft Skill</span>
-            </div>
-            <p>Penyampaian gagasan terstruktur, memimpin rapat mingguan, dan presentasi tim.</p>
-            <div class="skill-tags">
-              <span>Public Speaking</span>
-              <span>Rapat Mingguan</span>
-              <span>Kolaborasi Tim</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Soft Skill: Adaptasi -->
-        <div class="skill-card glass-card" data-category="soft">
-          <div class="skill-icon adapt-icon">
-            <i class="fa-solid fa-arrows-spin"></i>
-          </div>
-          <div class="skill-info">
-            <div class="skill-title-row">
-              <h4>Kemampuan Beradaptasi</h4>
-              <span class="level-pill">Soft Skill</span>
-            </div>
-            <p>Cepat menyatu dengan lingkungan baru, sigap menghadapi dinamika tugas dan organisasi.</p>
-            <div class="skill-tags">
-              <span>Penyesuaian Tim</span>
-              <span>Dinamika Lapangan</span>
-              <span>Fleksibilitas</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Soft Skill: Kemauan Belajar -->
-        <div class="skill-card glass-card" data-category="soft">
-          <div class="skill-icon learn-icon">
-            <i class="fa-solid fa-seedling"></i>
-          </div>
-          <div class="skill-info">
-            <div class="skill-title-row">
-              <h4>Semangat Belajar Tinggi</h4>
-              <span class="level-pill">Soft Skill</span>
-            </div>
-            <p>Memiliki determinasi tinggi untuk mengeksplorasi ilmu baru di bidang IT dan pemrograman.</p>
-            <div class="skill-tags">
-              <span>Eksplorasi Mandiri</span>
-              <span>Teknologi Baru</span>
-              <span>Pengembangan Diri</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Hobi & Olahraga: Bermain Futsal / Mini Soccer -->
-        <div class="skill-card glass-card skill-card-media" data-category="hobby">
-          <div class="skill-icon futsal-icon">
-            <img src="assets/images/futsal.jpg" alt="Bermain Futsal / Mini Soccer" class="skill-img-thumb" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
-            <i class="fa-solid fa-futbol" style="display: none;"></i>
-          </div>
-          <div class="skill-info">
-            <div class="skill-title-row">
-              <h4>Bermain Futsal / Mini Soccer</h4>
-              <span class="level-pill">Minat & Olahraga</span>
-            </div>
-            <p>Aktif dalam olahraga tim futsal dan mini soccer, mengasah ketahanan fisik, kepemimpinan lapangan, komunikasi cepat, dan kerja sama tim.</p>
-            <div class="skill-tags">
-              <span>Kerja Sama Tim</span>
-              <span>Ketahanan Fisik</span>
-              <span>Sportivitas Lapangan</span>
-            </div>
-            <div style="margin-top: 0.75rem;">
-              <a href="#documentation" style="font-size: 0.8rem; color: var(--secondary); display: inline-flex; align-items: center; gap: 0.35rem; text-decoration: none; font-weight: 500;">
-                <i class="fa-solid fa-camera"></i> Lihat Galeri & Dokumentasi <i class="fa-solid fa-arrow-right"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Projects / Showcase Section -->
-  <section id="projects" class="section projects-section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag"><i class="fa-solid fa-laptop-code"></i> Proyek & Eksplorasi</span>
-        <h2 class="section-title">Karya & <span class="gradient-text">Aktivitas</span></h2>
-        <p class="section-subtitle">Beberapa eksplorasi kode Python dan karya media kreatif yang sedang saya kembangkan.</p>
-      </div>
-
-      <div class="projects-grid">
-        <!-- Project 1 -->
-        <div class="project-card glass-card">
-          <div class="project-preview project-bg-1">
-            <i class="fa-solid fa-cash-register preview-icon"></i>
-            <span class="project-tag">Python Program</span>
-          </div>
-          <div class="project-content">
-            <h3 class="project-title">Sistem Kasir & Kalkulator Diskon</h3>
-            <p class="project-desc">
-              Program Python terminal interaktif untuk menghitung diskon belanja toko bertingkat otomatis berdasarkan total pembelanjaan pelanggan.
-            </p>
-            <div class="tech-stack">
-              <span>Python 3</span>
-              <span>Conditional Logic</span>
-              <span>Math Operations</span>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/Jose190109" target="_blank" class="btn btn-sm btn-glass">
-                <i class="fa-brands fa-github"></i> Lihat di GitHub
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 2 -->
-        <div class="project-card glass-card">
-          <div class="project-preview project-bg-2">
-            <i class="fa-solid fa-font preview-icon"></i>
-            <span class="project-tag">Python Program</span>
-          </div>
-          <div class="project-content">
-            <h3 class="project-title">String & Numerical Converter Tool</h3>
-            <p class="project-desc">
-              Script penganalisis teks yang mampu menghitung panjang string, jumlah karakter spesifik, slice indeks kata, hingga konversi nilai ASCII, Biner, dan Hexadesimal.
-            </p>
-            <div class="tech-stack">
-              <span>Python 3</span>
-              <span>String Formatting</span>
-              <span>Number Base (Bin/Hex)</span>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/Jose190109" target="_blank" class="btn btn-sm btn-glass">
-                <i class="fa-brands fa-github"></i> Lihat di GitHub
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 3 -->
-        <div class="project-card glass-card">
-          <div class="project-preview project-bg-3">
-            <i class="fa-solid fa-paint-brush preview-icon"></i>
-            <span class="project-tag">Media Kreatif</span>
-          </div>
-          <div class="project-content">
-            <h3 class="project-title">Desain Publikasi & Konten Acara</h3>
-            <p class="project-desc">
-              Pembuatan aset visual, poster acara mingguan pembinaan remaja, dan slide presentasi yang komunikatif menggunakan Canva.
-            </p>
-            <div class="tech-stack">
-              <span>Canva</span>
-              <span>Visual Branding</span>
-              <span>Social Media</span>
-            </div>
-            <div class="project-links">
-              <a href="https://instagram.com/josetrg_19" target="_blank" class="btn btn-sm btn-glass">
-                <i class="fa-brands fa-instagram"></i> Dokumentasi Instagram
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Documentation & Gallery Section -->
-  <section id="documentation" class="section documentation-section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag"><i class="fa-solid fa-camera-retro"></i> Galeri & Arsip Visual</span>
-        <h2 class="section-title">Dokumentasi & <span class="gradient-text">Galeri Kegiatan</span></h2>
-        <p class="section-subtitle">Kumpulan foto dan arsip dokumentasi kegiatan olahraga futsal / mini soccer, pelayanan organisasi, serta aktivitas kampus.</p>
-      </div>
-
-      <!-- Google Drive Cloud Banner -->
-      <div class="doc-cloud-banner glass-card">
-        <div class="cloud-banner-icon">
-          <i class="fa-brands fa-google-drive"></i>
-        </div>
-        <div class="cloud-banner-content">
-          <div class="cloud-badge"><i class="fa-solid fa-cloud-arrow-up"></i> Cloud Storage Terintegrasi</div>
-          <h3>Album Foto Dokumentasi Google Drive</h3>
-          <p>Seluruh foto resolusi tinggi kegiatan futsal, mini soccer, dan kebersamaan tim tersimpan di album Google Drive resmi.</p>
-        </div>
-        <div class="cloud-banner-action">
-          <a href="https://drive.google.com/drive/folders/1-xSz8dFw1LThw6--jzJUXv6KpXojBfub" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-glow">
-            <i class="fa-brands fa-google-drive"></i> Buka Folder di Google Drive <i class="fa-solid fa-arrow-up-right-from-square"></i>
-          </a>
-        </div>
-      </div>
-
-      <!-- Documentation Cards Grid -->
-      <div class="doc-grid">
-        <!-- Doc Card 1: Futsal & Mini Soccer -->
-        <div class="doc-card glass-card">
-          <div class="doc-media">
-            <img src="assets/images/futsal.jpg" id="docMainFutsalImg" alt="Dokumentasi Futsal & Mini Soccer" class="doc-img">
-            <span class="doc-pill"><i class="fa-solid fa-futbol"></i> Olahraga & Hobi</span>
-          </div>
-
-          <!-- Thumbnail Selector Strip Foto Futsal -->
-          <div class="doc-thumbs-strip">
-            <img src="assets/images/futsal.jpg" class="doc-thumb active" onclick="switchFutsalImage(this, 'assets/images/futsal.jpg')" alt="Foto Skuad Futsal 1" title="Klik untuk melihat foto 1">
-            <img src="assets/images/futsal-2.jpg" class="doc-thumb" onclick="switchFutsalImage(this, 'assets/images/futsal-2.jpg')" alt="Foto Pertandingan Futsal 2" title="Klik untuk melihat foto 2">
-            <img src="assets/images/futsal-3.jpg" class="doc-thumb" onclick="switchFutsalImage(this, 'assets/images/futsal-3.jpg')" alt="Foto Tim Futsal 3" title="Klik untuk melihat foto 3">
-            <img src="assets/images/futsal-4.jpg" class="doc-thumb" onclick="switchFutsalImage(this, 'assets/images/futsal-4.jpg')" alt="Foto Pertandingan Futsal 4" title="Klik untuk melihat foto 4">
-          </div>
-
-          <div class="doc-info">
-            <div class="doc-meta">
-              <span><i class="fa-regular fa-calendar"></i> Rutin & Turnamen</span>
-              <span><i class="fa-solid fa-location-dot"></i> Medan</span>
-              <span><i class="fa-solid fa-images"></i> 4 Foto Siap Ditampilkan</span>
-            </div>
-            <h3 class="doc-title">Bermain Futsal & Mini Soccer</h3>
-            <p class="doc-desc">
-              Dokumentasi aktivitas olahraga bersama tim, mengasah ketangkasan fisik, strategi taktis, kepemimpinan lapangan, dan sportivitas yang solid.
-            </p>
-            <div class="doc-tags">
-              <span>#Futsal</span>
-              <span>#MiniSoccer</span>
-              <span>#Teamwork</span>
-              <span>#Sportivitas</span>
-            </div>
-            <div class="doc-footer">
-              <a href="https://drive.google.com/drive/folders/1-xSz8dFw1LThw6--jzJUXv6KpXojBfub?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-glass">
-                <i class="fa-brands fa-google-drive"></i> Buka Album Lengkap di Drive
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Doc Card 2: Kepemimpinan & Pelayanan Remaja -->
-        <div class="doc-card glass-card">
-          <div class="doc-media">
-            <img src="assets/images/organisasi.jpg" alt="Dokumentasi Organisasi Remaja" class="doc-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="doc-fallback org-fallback">
-              <div class="fallback-icon-wrap">
-                <i class="fa-solid fa-users"></i>
+            <div class="skill-info">
+              <div class="skill-title-row">
+                <h4>C Language</h4>
+                <span class="level-pill">Dasar</span>
               </div>
-              <h4>Pembinaan Remaja GBKP KM.8</h4>
-              <p>Dokumentasi kepengurusan dan pelayanan pembinaan remaja.</p>
-              <a href="https://instagram.com/josetrg_19" target="_blank" rel="noopener noreferrer" class="doc-fallback-btn">
-                <i class="fa-brands fa-instagram"></i> Dokumentasi Instagram
-              </a>
-            </div>
-            <span class="doc-pill"><i class="fa-solid fa-church"></i> Organisasi</span>
-          </div>
-          <div class="doc-info">
-            <div class="doc-meta">
-              <span><i class="fa-regular fa-calendar"></i> 2022 – 2025</span>
-              <span><i class="fa-solid fa-location-dot"></i> GBKP KM.8 Medan</span>
-            </div>
-            <h3 class="doc-title">Kepemimpinan & Pembinaan Remaja</h3>
-            <p class="doc-desc">
-              Dokumentasi peran aktif sebagai Ketua Pembinaan Remaja, Ketua Sektor, dan Sekretaris dalam mengelola kegiatan mingguan, pendataan, dan pembangunan karakter.
-            </p>
-            <div class="doc-tags">
-              <span>#Leadership</span>
-              <span>#Pelayanan</span>
-              <span>#Komunitas</span>
-              <span>#Organisasi</span>
-            </div>
-            <div class="doc-footer">
-              <a href="https://instagram.com/josetrg_19" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-glass">
-                <i class="fa-brands fa-instagram"></i> Galeri Instagram
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Doc Card 3: Akademik & Perkuliahan USU -->
-        <div class="doc-card glass-card">
-          <div class="doc-media">
-            <img src="assets/images/akademik.jpg" alt="Dokumentasi Akademik TI USU" class="doc-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="doc-fallback code-fallback">
-              <div class="fallback-icon-wrap">
-                <i class="fa-solid fa-laptop-code"></i>
+              <p>Pemrograman prosedural, logika algoritma, input/output, dan tipe data dasar.</p>
+              <div class="skill-tags">
+                <span>Prosedural</span>
+                <span>Tipe Data &amp; Array</span>
+                <span>Algoritma Dasar</span>
               </div>
-              <h4>Praktikum & Studi TI USU</h4>
-              <p>Aktivitas pemrograman dan pembelajaran teknologi di kampus.</p>
-              <a href="https://github.com/Jose190109" target="_blank" rel="noopener noreferrer" class="doc-fallback-btn">
-                <i class="fa-brands fa-github"></i> Repository GitHub
-              </a>
+              <div class="skill-note" hidden>
+                <strong>Catatan praktik:</strong> Melatih cara berpikir terstruktur tentang memori, perulangan, dan logika dasar pemrograman di Code::Blocks.
+              </div>
             </div>
-            <span class="doc-pill"><i class="fa-solid fa-graduation-cap"></i> Perkuliahan</span>
           </div>
-          <div class="doc-info">
-            <div class="doc-meta">
-              <span><i class="fa-regular fa-calendar"></i> Perkuliahan Aktif</span>
-              <span><i class="fa-solid fa-location-dot"></i> Fasilkom-TI USU</span>
+
+          <!-- HTML Language -->
+          <div class="skill-card tactile-card" data-category="hard" tabindex="0">
+            <div class="skill-icon">
+              <i class="fa-brands fa-html5"></i>
             </div>
-            <h3 class="doc-title">Aktivitas Mahasiswa D3 Teknik Informatika</h3>
-            <p class="doc-desc">
-              Dokumentasi perjalanan akademis dalam mempelajari pemrograman C, Python, web development, dan implementasi keamanan siber web.
-            </p>
-            <div class="doc-tags">
-              <span>#D3TIUSU</span>
-              <span>#Coding</span>
-              <span>#Teknologi</span>
-              <span>#Mahasiswa</span>
+            <div class="skill-info">
+              <div class="skill-title-row">
+                <h4>HTML Language</h4>
+                <span class="level-pill">Dasar</span>
+              </div>
+              <p>Struktur semantik web, elemen formulir, tabel, dan penyusunan halaman web portofolio.</p>
+              <div class="skill-tags">
+                <span>Struktur Semantik</span>
+                <span>Formulir &amp; Tabel</span>
+                <span>GitHub Pages</span>
+              </div>
+              <div class="skill-note" hidden>
+                <strong>Catatan praktik:</strong> Membangun halaman portofolio pribadi ini dari struktur semantik HTML5 hingga publikasi di GitHub Pages.
+              </div>
             </div>
-            <div class="doc-footer">
-              <a href="https://github.com/Jose190109" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-glass">
-                <i class="fa-brands fa-github"></i> Lihat Repository
-              </a>
+          </div>
+
+          <!-- Canva -->
+          <div class="skill-card tactile-card" data-category="tools" tabindex="0">
+            <div class="skill-icon">
+              <i class="fa-solid fa-paintbrush"></i>
+            </div>
+            <div class="skill-info">
+              <div class="skill-title-row">
+                <h4>Canva</h4>
+                <span class="level-pill">Media Kreatif</span>
+              </div>
+              <p>Desain visual, poster kegiatan organisasi, konten sosial media, dan layout presentasi.</p>
+              <div class="skill-tags">
+                <span>Poster Acara</span>
+                <span>Konten Sosial Media</span>
+                <span>Desain Presentasi</span>
+              </div>
+              <div class="skill-note" hidden>
+                <strong>Catatan praktik:</strong> Merancang poster mingguan pembinaan remaja dan materi presentasi kuliah agar lebih komunikatif.
+              </div>
+            </div>
+          </div>
+
+          <!-- Microsoft Excel -->
+          <div class="skill-card tactile-card" data-category="tools" tabindex="0">
+            <div class="skill-icon">
+              <i class="fa-solid fa-file-excel"></i>
+            </div>
+            <div class="skill-info">
+              <div class="skill-title-row">
+                <h4>Microsoft Excel</h4>
+                <span class="level-pill">Pengolahan Data</span>
+              </div>
+              <p>Tabel rekapitulasi data anggota, formula dasar, pengurutan, dan administrasi laporan.</p>
+              <div class="skill-tags">
+                <span>Rekapitulasi Anggota</span>
+                <span>Formula Dasar</span>
+                <span>Tabel Laporan</span>
+              </div>
+              <div class="skill-note" hidden>
+                <strong>Catatan praktik:</strong> Mengelola daftar kehadiran &amp; pendataan remaja sektor secara rapi saat menjabat Sekretaris &amp; Ketua Pembinaan.
+              </div>
+            </div>
+          </div>
+
+          <!-- Microsoft Word -->
+          <div class="skill-card tactile-card" data-category="tools" tabindex="0">
+            <div class="skill-icon">
+              <i class="fa-solid fa-file-word"></i>
+            </div>
+            <div class="skill-info">
+              <div class="skill-title-row">
+                <h4>Microsoft Word</h4>
+                <span class="level-pill">Dokumentasi</span>
+              </div>
+              <p>Penyusunan surat resmi organisasi, proposal kegiatan mingguan, dan laporan kegiatan.</p>
+              <div class="skill-tags">
+                <span>Surat Resmi</span>
+                <span>Proposal Acara</span>
+                <span>Laporan Pertanggungjawaban</span>
+              </div>
+              <div class="skill-note" hidden>
+                <strong>Catatan praktik:</strong> Menyusun notulensi rapat, surat undangan, dan laporan pertanggungjawaban program kerja remaja.
+              </div>
+            </div>
+          </div>
+
+          <!-- VS Code & Code::Blocks -->
+          <div class="skill-card tactile-card" data-category="tools" tabindex="0">
+            <div class="skill-icon">
+              <i class="fa-solid fa-terminal"></i>
+            </div>
+            <div class="skill-info">
+              <div class="skill-title-row">
+                <h4>VS Code &amp; Code::Blocks</h4>
+                <span class="level-pill">IDE &amp; Editor</span>
+              </div>
+              <p>Code editing, debugging program C &amp; Python, manajemen file proyek &amp; ekstensi modern.</p>
+              <div class="skill-tags">
+                <span>Code Editing</span>
+                <span>Debugging Program</span>
+                <span>Git &amp; Terminal</span>
+              </div>
+              <div class="skill-note" hidden>
+                <strong>Catatan praktik:</strong> Lingkungan kerja harian untuk menguji script Python, kompilasi C, dan push pembaruan ke GitHub.
+              </div>
+            </div>
+          </div>
+
+          <!-- Soft Skill: Komunikasi -->
+          <div class="skill-card tactile-card" data-category="soft" tabindex="0">
+            <div class="skill-icon">
+              <i class="fa-solid fa-bullhorn"></i>
+            </div>
+            <div class="skill-info">
+              <div class="skill-title-row">
+                <h4>Komunikasi Efektif</h4>
+                <span class="level-pill">Soft Skill</span>
+              </div>
+              <p>Penyampaian gagasan terstruktur, memimpin rapat mingguan, dan presentasi tim.</p>
+              <div class="skill-tags">
+                <span>Public Speaking</span>
+                <span>Rapat Mingguan</span>
+                <span>Kolaborasi Tim</span>
+              </div>
+              <div class="skill-note" hidden>
+                <strong>Catatan praktik:</strong> Terbiasa memimpin briefing dan evaluasi kegiatan mingguan bersama rekan pengurus remaja.
+              </div>
+            </div>
+          </div>
+
+          <!-- Soft Skill: Adaptasi -->
+          <div class="skill-card tactile-card" data-category="soft" tabindex="0">
+            <div class="skill-icon">
+              <i class="fa-solid fa-arrows-spin"></i>
+            </div>
+            <div class="skill-info">
+              <div class="skill-title-row">
+                <h4>Kemampuan Beradaptasi</h4>
+                <span class="level-pill">Soft Skill</span>
+              </div>
+              <p>Cepat menyatu dengan lingkungan baru, sigap menghadapi dinamika tugas dan organisasi.</p>
+              <div class="skill-tags">
+                <span>Penyesuaian Tim</span>
+                <span>Dinamika Lapangan</span>
+                <span>Fleksibilitas</span>
+              </div>
+              <div class="skill-note" hidden>
+                <strong>Catatan praktik:</strong> Bertransisi mulus dari peran Sekretaris ke Ketua Sektor hingga Ketua Pembinaan serta lingkungan kuliah D3 TI.
+              </div>
+            </div>
+          </div>
+
+          <!-- Soft Skill: Kemauan Belajar -->
+          <div class="skill-card tactile-card" data-category="soft" tabindex="0">
+            <div class="skill-icon">
+              <i class="fa-solid fa-seedling"></i>
+            </div>
+            <div class="skill-info">
+              <div class="skill-title-row">
+                <h4>Semangat Belajar Tinggi</h4>
+                <span class="level-pill">Soft Skill</span>
+              </div>
+              <p>Memiliki determinasi tinggi untuk mengeksplorasi ilmu baru di bidang IT dan pemrograman.</p>
+              <div class="skill-tags">
+                <span>Eksplorasi Mandiri</span>
+                <span>Teknologi Baru</span>
+                <span>Pengembangan Diri</span>
+              </div>
+              <div class="skill-note" hidden>
+                <strong>Catatan praktik:</strong> Terus mengulik web development, keamanan dasar web, serta latihan algoritma di luar jam kelas.
+              </div>
+            </div>
+          </div>
+
+          <!-- Hobi & Olahraga: Bermain Futsal / Mini Soccer -->
+          <div class="skill-card tactile-card skill-card-media" data-category="hobby" tabindex="0">
+            <div class="skill-icon">
+              <img src="assets/images/futsal.jpg" alt="Bermain Futsal / Mini Soccer" class="skill-img-thumb" data-fallback-icon="true">
+              <i class="fa-solid fa-futbol" style="display: none;"></i>
+            </div>
+            <div class="skill-info">
+              <div class="skill-title-row">
+                <h4>Bermain Futsal / Mini Soccer</h4>
+                <span class="level-pill">Minat &amp; Olahraga</span>
+              </div>
+              <p>Aktif dalam olahraga tim futsal dan mini soccer, mengasah ketahanan fisik, kepemimpinan lapangan, komunikasi cepat, dan kerja sama tim.</p>
+              <div class="skill-tags">
+                <span>Kerja Sama Tim</span>
+                <span>Ketahanan Fisik</span>
+                <span>Sportivitas Lapangan</span>
+              </div>
+              <div class="skill-note" hidden>
+                <strong>Catatan praktik:</strong> Olahraga rutin membantu menjaga fokus kuliah dan melatih pengambilan keputusan cepat dalam tim.
+              </div>
+              <div class="skill-link-row">
+                <a href="#documentation" class="inline-action-link">
+                  <i class="fa-solid fa-camera"></i> Lihat Galeri &amp; Dokumentasi <i class="fa-solid fa-arrow-right"></i>
+                </a>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Contact Section -->
-  <section id="contact" class="section contact-section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag"><i class="fa-solid fa-paper-plane"></i> Hubungi Saya</span>
-        <h2 class="section-title">Mari Terhubung & <span class="gradient-text">Berkolaborasi</span></h2>
-        <p class="section-subtitle">Saya terbuka untuk diskusi akademik, proyek kolaborasi teknologi, maupun kepanitiaan organisasi.</p>
+    <!-- Projects / Showcase Section -->
+    <section id="projects" class="section projects-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fa-solid fa-laptop-code"></i> Proyek &amp; Eksplorasi</span>
+          <h2 class="section-title">Karya &amp; <span class="accent-underline">Aktivitas</span></h2>
+          <p class="section-subtitle">Eksplorasi kode Python dan karya media kreatif yang saya kembangkan. Anda dapat mencoba simulasi interaktifnya langsung di halaman ini!</p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <article class="project-card tactile-card">
+            <div class="project-preview project-bg-1">
+              <i class="fa-solid fa-cash-register preview-icon" aria-hidden="true"></i>
+              <span class="project-tag">Python Program</span>
+              <span class="project-interactive-badge"><i class="fa-solid fa-play"></i> Demo Interaktif</span>
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">Sistem Kasir &amp; Kalkulator Diskon</h3>
+              <p class="project-desc">
+                Program Python terminal interaktif untuk menghitung diskon belanja toko bertingkat otomatis berdasarkan total pembelanjaan pelanggan.
+              </p>
+              <div class="tech-stack">
+                <span>Python 3</span>
+                <span>Conditional Logic</span>
+                <span>Math Operations</span>
+              </div>
+              <div class="project-links">
+                <button type="button" class="btn btn-sm btn-primary open-demo-btn" data-demo="cashier">
+                  <i class="fa-solid fa-terminal"></i> Coba Simulasi
+                </button>
+                <a href="https://github.com/Jose190109" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                  <i class="fa-brands fa-github"></i> GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card tactile-card">
+            <div class="project-preview project-bg-2">
+              <i class="fa-solid fa-font preview-icon" aria-hidden="true"></i>
+              <span class="project-tag">Python Program</span>
+              <span class="project-interactive-badge"><i class="fa-solid fa-play"></i> Demo Interaktif</span>
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">String &amp; Numerical Converter Tool</h3>
+              <p class="project-desc">
+                Script penganalisis teks yang mampu menghitung panjang string, jumlah karakter spesifik, slice indeks kata, hingga konversi nilai ASCII, Biner, dan Hexadesimal.
+              </p>
+              <div class="tech-stack">
+                <span>Python 3</span>
+                <span>String Formatting</span>
+                <span>Number Base (Bin/Hex)</span>
+              </div>
+              <div class="project-links">
+                <button type="button" class="btn btn-sm btn-primary open-demo-btn" data-demo="converter">
+                  <i class="fa-solid fa-code"></i> Coba Konverter
+                </button>
+                <a href="https://github.com/Jose190109" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                  <i class="fa-brands fa-github"></i> GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card tactile-card">
+            <div class="project-preview project-bg-3">
+              <i class="fa-solid fa-paintbrush preview-icon" aria-hidden="true"></i>
+              <span class="project-tag">Media Kreatif</span>
+              <span class="project-interactive-badge"><i class="fa-solid fa-palette"></i> Eksplor Palet</span>
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">Desain Publikasi &amp; Konten Acara</h3>
+              <p class="project-desc">
+                Pembuatan aset visual, poster acara mingguan pembinaan remaja, dan slide presentasi yang komunikatif menggunakan Canva.
+              </p>
+              <div class="tech-stack">
+                <span>Canva</span>
+                <span>Visual Branding</span>
+                <span>Social Media</span>
+              </div>
+              <div class="project-links">
+                <button type="button" class="btn btn-sm btn-primary open-demo-btn" data-demo="design">
+                  <i class="fa-solid fa-swatchbook"></i> Studio Palet
+                </button>
+                <a href="https://instagram.com/josetrg_19" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                  <i class="fa-brands fa-instagram"></i> Instagram
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
+    </section>
 
-      <div class="contact-grid">
-        <!-- Contact Cards -->
-        <div class="contact-info-col">
-          <!-- Email Card -->
-          <div class="contact-item-card glass-card">
-            <div class="contact-icon email-theme">
-              <i class="fa-solid fa-envelope"></i>
+    <!-- Documentation & Gallery Section -->
+    <section id="documentation" class="section documentation-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fa-solid fa-camera-retro"></i> Galeri &amp; Arsip Visual</span>
+          <h2 class="section-title">Dokumentasi &amp; <span class="accent-underline">Galeri Kegiatan</span></h2>
+          <p class="section-subtitle">Kumpulan foto dan arsip dokumentasi kegiatan olahraga futsal / mini soccer, pelayanan organisasi, serta aktivitas kampus.</p>
+        </div>
+
+        <!-- Google Drive Cloud Banner -->
+        <div class="doc-cloud-banner tactile-card">
+          <div class="cloud-banner-icon">
+            <i class="fa-brands fa-google-drive"></i>
+          </div>
+          <div class="cloud-banner-content">
+            <div class="cloud-badge"><i class="fa-solid fa-cloud-arrow-up"></i> Cloud Storage Terintegrasi</div>
+            <h3>Album Foto Dokumentasi Google Drive</h3>
+            <p>Seluruh foto resolusi tinggi kegiatan futsal, mini soccer, dan kebersamaan tim tersimpan di album Google Drive resmi.</p>
+          </div>
+          <div class="cloud-banner-action">
+            <a href="https://drive.google.com/drive/folders/1-xSz8dFw1LThw6--jzJUXv6KpXojBfub" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <i class="fa-brands fa-google-drive"></i> Buka Folder di Google Drive <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Documentation Cards Grid -->
+        <div class="doc-grid">
+          <!-- Doc Card 1: Futsal & Mini Soccer -->
+          <article class="doc-card tactile-card">
+            <div class="doc-media doc-media-interactive">
+              <img src="assets/images/futsal.jpg" id="docMainFutsalImg" alt="Dokumentasi Futsal & Mini Soccer" class="doc-img">
+              <span class="doc-pill"><i class="fa-solid fa-futbol"></i> Olahraga &amp; Hobi</span>
+              <div class="doc-carousel-controls">
+                <button type="button" class="carousel-btn" id="futsalPrevBtn" aria-label="Foto sebelumnya">
+                  <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button type="button" class="carousel-zoom-btn" id="futsalZoomBtn" aria-label="Perbesar foto di lightbox">
+                  <i class="fa-solid fa-expand"></i> Perbesar
+                </button>
+                <button type="button" class="carousel-btn" id="futsalNextBtn" aria-label="Foto berikutnya">
+                  <i class="fa-solid fa-chevron-right"></i>
+                </button>
+              </div>
             </div>
-            <div class="contact-details">
-              <h4>Email Utama</h4>
-              <p id="email-text">josetarigan29@gmail.com</p>
-            </div>
-            <div class="contact-actions">
-              <a href="mailto:josetarigan29@gmail.com" class="action-btn" title="Kirim Email Langsung">
-                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-              </a>
-              <button class="action-btn copy-btn" data-copy="josetarigan29@gmail.com" title="Salin Email">
-                <i class="fa-regular fa-copy"></i>
+
+            <!-- Thumbnail Selector Strip Foto Futsal -->
+            <div class="doc-thumbs-strip" role="group" aria-label="Pilih foto dokumentasi futsal">
+              <button type="button" class="doc-thumb-btn active" data-src="assets/images/futsal.jpg" data-caption="Skuad Futsal &amp; Mini Soccer (1/4)">
+                <img src="assets/images/futsal.jpg" class="doc-thumb" alt="Foto Skuad Futsal 1">
+              </button>
+              <button type="button" class="doc-thumb-btn" data-src="assets/images/futsal-2.jpg" data-caption="Momen Pertandingan Futsal (2/4)">
+                <img src="assets/images/futsal-2.jpg" class="doc-thumb" alt="Foto Pertandingan Futsal 2">
+              </button>
+              <button type="button" class="doc-thumb-btn" data-src="assets/images/futsal-3.jpg" data-caption="Kebersamaan Tim di Lapangan (3/4)">
+                <img src="assets/images/futsal-3.jpg" class="doc-thumb" alt="Foto Tim Futsal 3">
+              </button>
+              <button type="button" class="doc-thumb-btn" data-src="assets/images/futsal-4.jpg" data-caption="Laga Persahabatan Mini Soccer (4/4)">
+                <img src="assets/images/futsal-4.jpg" class="doc-thumb" alt="Foto Pertandingan Futsal 4">
               </button>
             </div>
-          </div>
 
-          <!-- WhatsApp Card -->
-          <div class="contact-item-card glass-card">
-            <div class="contact-icon wa-theme">
-              <i class="fa-brands fa-whatsapp"></i>
+            <div class="doc-info">
+              <div class="doc-meta">
+                <span><i class="fa-regular fa-calendar"></i> Rutin &amp; Turnamen</span>
+                <span><i class="fa-solid fa-location-dot"></i> Medan</span>
+                <span id="futsalPhotoCounter"><i class="fa-solid fa-images"></i> Foto 1 / 4</span>
+              </div>
+              <h3 class="doc-title">Bermain Futsal &amp; Mini Soccer</h3>
+              <p class="doc-desc">
+                Dokumentasi aktivitas olahraga bersama tim, mengasah ketangkasan fisik, strategi taktis, kepemimpinan lapangan, dan sportivitas yang solid.
+              </p>
+              <div class="doc-tags">
+                <span>#Futsal</span>
+                <span>#MiniSoccer</span>
+                <span>#Teamwork</span>
+                <span>#Sportivitas</span>
+              </div>
+              <div class="doc-footer">
+                <a href="https://drive.google.com/drive/folders/1-xSz8dFw1LThw6--jzJUXv6KpXojBfub?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                  <i class="fa-brands fa-google-drive"></i> Buka Album Lengkap di Drive
+                </a>
+              </div>
             </div>
-            <div class="contact-details">
-              <h4>WhatsApp / Seluler</h4>
-              <p>+62 821-8409-5954</p>
+          </article>
+
+          <!-- Doc Card 2: Kepemimpinan & Pelayanan Remaja -->
+          <article class="doc-card tactile-card">
+            <div class="doc-media">
+              <img src="assets/images/organisasi.jpg" alt="Dokumentasi Organisasi Remaja" class="doc-img" data-fallback-target="orgFallback">
+              <div class="doc-fallback org-fallback" id="orgFallback">
+                <div class="fallback-icon-wrap">
+                  <i class="fa-solid fa-users"></i>
+                </div>
+                <h4>Pembinaan Remaja GBKP KM.8</h4>
+                <p>Dokumentasi kepengurusan dan pelayanan pembinaan remaja.</p>
+                <a href="https://instagram.com/josetrg_19" target="_blank" rel="noopener noreferrer" class="doc-fallback-btn">
+                  <i class="fa-brands fa-instagram"></i> Dokumentasi Instagram
+                </a>
+              </div>
+              <span class="doc-pill"><i class="fa-solid fa-church"></i> Organisasi</span>
             </div>
-            <div class="contact-actions">
-              <a href="https://wa.me/6282184095954" target="_blank" class="action-btn" title="Buka WhatsApp">
+            <div class="doc-info">
+              <div class="doc-meta">
+                <span><i class="fa-regular fa-calendar"></i> 2022 &ndash; 2025</span>
+                <span><i class="fa-solid fa-location-dot"></i> GBKP KM.8 Medan</span>
+              </div>
+              <h3 class="doc-title">Kepemimpinan &amp; Pembinaan Remaja</h3>
+              <p class="doc-desc">
+                Dokumentasi peran aktif sebagai Ketua Pembinaan Remaja, Ketua Sektor, dan Sekretaris dalam mengelola kegiatan mingguan, pendataan, dan pembangunan karakter.
+              </p>
+              <div class="doc-tags">
+                <span>#Leadership</span>
+                <span>#Pelayanan</span>
+                <span>#Komunitas</span>
+                <span>#Organisasi</span>
+              </div>
+              <div class="doc-footer">
+                <a href="https://instagram.com/josetrg_19" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                  <i class="fa-brands fa-instagram"></i> Galeri Instagram
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Doc Card 3: Akademik & Perkuliahan USU -->
+          <article class="doc-card tactile-card">
+            <div class="doc-media">
+              <img src="assets/images/akademik.jpg" alt="Dokumentasi Akademik TI USU" class="doc-img" data-fallback-target="codeFallback">
+              <div class="doc-fallback code-fallback" id="codeFallback">
+                <div class="fallback-icon-wrap">
+                  <i class="fa-solid fa-laptop-code"></i>
+                </div>
+                <h4>Praktikum &amp; Studi TI USU</h4>
+                <p>Aktivitas pemrograman dan pembelajaran teknologi di kampus.</p>
+                <a href="https://github.com/Jose190109" target="_blank" rel="noopener noreferrer" class="doc-fallback-btn">
+                  <i class="fa-brands fa-github"></i> Repository GitHub
+                </a>
+              </div>
+              <span class="doc-pill"><i class="fa-solid fa-graduation-cap"></i> Perkuliahan</span>
+            </div>
+            <div class="doc-info">
+              <div class="doc-meta">
+                <span><i class="fa-regular fa-calendar"></i> Perkuliahan Aktif</span>
+                <span><i class="fa-solid fa-location-dot"></i> Fasilkom-TI USU</span>
+              </div>
+              <h3 class="doc-title">Aktivitas Mahasiswa D3 Teknik Informatika</h3>
+              <p class="doc-desc">
+                Dokumentasi perjalanan akademis dalam mempelajari pemrograman C, Python, web development, dan implementasi keamanan siber web.
+              </p>
+              <div class="doc-tags">
+                <span>#D3TIUSU</span>
+                <span>#Coding</span>
+                <span>#Teknologi</span>
+                <span>#Mahasiswa</span>
+              </div>
+              <div class="doc-footer">
+                <a href="https://github.com/Jose190109" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                  <i class="fa-brands fa-github"></i> Lihat Repository
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fa-solid fa-paper-plane"></i> Hubungi Saya</span>
+          <h2 class="section-title">Mari Terhubung &amp; <span class="accent-underline">Berkolaborasi</span></h2>
+          <p class="section-subtitle">Saya terbuka untuk diskusi akademik, proyek kolaborasi teknologi, maupun kepanitiaan organisasi.</p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Contact Cards -->
+          <div class="contact-info-col">
+            <!-- Email Card -->
+            <div class="contact-item-card tactile-card">
+              <div class="contact-icon">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+              <div class="contact-details">
+                <h4>Email Utama</h4>
+                <p id="email-text">josetarigan29@gmail.com</p>
+              </div>
+              <div class="contact-actions">
+                <a href="mailto:josetarigan29@gmail.com" class="action-btn" title="Kirim Email Langsung" aria-label="Kirim Email Langsung">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+                <button type="button" class="action-btn copy-btn" data-copy="josetarigan29@gmail.com" title="Salin Email" aria-label="Salin Email">
+                  <i class="fa-regular fa-copy"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- WhatsApp Card -->
+            <div class="contact-item-card tactile-card">
+              <div class="contact-icon">
                 <i class="fa-brands fa-whatsapp"></i>
-              </a>
-              <button class="action-btn copy-btn" data-copy="+6282184095954" title="Salin Nomor Telepon">
-                <i class="fa-regular fa-copy"></i>
-              </button>
-            </div>
-          </div>
-
-          <!-- Instagram Card -->
-          <div class="contact-item-card glass-card">
-            <div class="contact-icon ig-theme">
-              <i class="fa-brands fa-instagram"></i>
-            </div>
-            <div class="contact-details">
-              <h4>Instagram</h4>
-              <p>@josetrg_19</p>
-            </div>
-            <div class="contact-actions">
-              <a href="https://instagram.com/josetrg_19" target="_blank" class="action-btn" title="Kunjungi Profil Instagram">
-                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-              </a>
-            </div>
-          </div>
-
-          <!-- GitHub Card -->
-          <div class="contact-item-card glass-card">
-            <div class="contact-icon github-theme">
-              <i class="fa-brands fa-github"></i>
-            </div>
-            <div class="contact-details">
-              <h4>GitHub Profile</h4>
-              <p>github.com/Jose190109</p>
-            </div>
-            <div class="contact-actions">
-              <a href="https://github.com/Jose190109" target="_blank" class="action-btn" title="Kunjungi Profil GitHub">
-                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-              </a>
-            </div>
-          </div>
-
-          <!-- Address Card -->
-          <div class="contact-item-card glass-card">
-            <div class="contact-icon map-theme">
-              <i class="fa-solid fa-map-location-dot"></i>
-            </div>
-            <div class="contact-details">
-              <h4>Lokasi Domisili</h4>
-              <p>Jl. Parang Ras No.19, Medan, Sumatera Utara</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Quick Message Form -->
-        <div class="contact-form-col">
-          <div class="glass-card form-card">
-            <h3 class="form-title"><i class="fa-regular fa-paper-plane"></i> Kirim Pesan Cepat</h3>
-            <p class="form-subtitle">Tuliskan pesan Anda, dan pilih untuk mengirim via WhatsApp atau Email secara instan.</p>
-
-            <form id="quickMessageForm">
-              <!-- Security Honeypot Anti-Bot Shield (Tersembunyi dari user) -->
-              <div style="display:none !important;" aria-hidden="true">
-                <input type="text" id="sec_hp_field" name="sec_hp_field" tabindex="-1" autocomplete="off">
               </div>
-              <div class="form-group">
-                <label for="senderName">Nama Anda</label>
-                <div class="input-wrapper">
-                  <i class="fa-solid fa-user input-icon"></i>
-                  <input type="text" id="senderName" placeholder="Contoh: Rian Pratama" required>
-                </div>
+              <div class="contact-details">
+                <h4>WhatsApp / Seluler</h4>
+                <p>+62 821-8409-5954</p>
               </div>
-
-              <div class="form-group">
-                <label for="messageSubject">Subjek / Topik</label>
-                <div class="input-wrapper">
-                  <i class="fa-solid fa-tag input-icon"></i>
-                  <input type="text" id="messageSubject" placeholder="Contoh: Tawaran Kolaborasi Proyek Web" required>
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label for="senderMessage">Isi Pesan</label>
-                <div class="input-wrapper textarea-wrapper">
-                  <i class="fa-solid fa-comment-dots input-icon"></i>
-                  <textarea id="senderMessage" rows="4" placeholder="Tuliskan pesan atau pertanyaan Anda di sini..." required></textarea>
-                </div>
-              </div>
-
-              <div class="form-btn-group">
-                <button type="button" id="btnSendWA" class="btn btn-wa">
-                  <i class="fa-brands fa-whatsapp"></i> Kirim via WhatsApp
-                </button>
-                <button type="button" id="btnSendEmail" class="btn btn-primary">
-                  <i class="fa-solid fa-envelope"></i> Kirim via Email
+              <div class="contact-actions">
+                <a href="https://wa.me/6282184095954" target="_blank" rel="noopener noreferrer" class="action-btn" title="Buka WhatsApp" aria-label="Buka WhatsApp">
+                  <i class="fa-brands fa-whatsapp"></i>
+                </a>
+                <button type="button" class="action-btn copy-btn" data-copy="+6282184095954" title="Salin Nomor Telepon" aria-label="Salin Nomor Telepon">
+                  <i class="fa-regular fa-copy"></i>
                 </button>
               </div>
-            </form>
+            </div>
+
+            <!-- Instagram Card -->
+            <div class="contact-item-card tactile-card">
+              <div class="contact-icon">
+                <i class="fa-brands fa-instagram"></i>
+              </div>
+              <div class="contact-details">
+                <h4>Instagram</h4>
+                <p>@josetrg_19</p>
+              </div>
+              <div class="contact-actions">
+                <a href="https://instagram.com/josetrg_19" target="_blank" rel="noopener noreferrer" class="action-btn" title="Kunjungi Profil Instagram" aria-label="Kunjungi Profil Instagram">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- GitHub Card -->
+            <div class="contact-item-card tactile-card">
+              <div class="contact-icon">
+                <i class="fa-brands fa-github"></i>
+              </div>
+              <div class="contact-details">
+                <h4>GitHub Profile</h4>
+                <p>github.com/Jose190109</p>
+              </div>
+              <div class="contact-actions">
+                <a href="https://github.com/Jose190109" target="_blank" rel="noopener noreferrer" class="action-btn" title="Kunjungi Profil GitHub" aria-label="Kunjungi Profil GitHub">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- Address Card -->
+            <div class="contact-item-card tactile-card">
+              <div class="contact-icon">
+                <i class="fa-solid fa-map-location-dot"></i>
+              </div>
+              <div class="contact-details">
+                <h4>Lokasi Domisili</h4>
+                <p>Jl. Parang Ras No.19, Medan, Sumatera Utara</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Message Form -->
+          <div class="contact-form-col">
+            <div class="tactile-card form-card">
+              <h3 class="form-title"><i class="fa-regular fa-paper-plane"></i> Kirim Pesan Cepat</h3>
+              <p class="form-subtitle">Pilih topik cepat atau tulis pesan Anda sendiri, lihat pratinjaunya, lalu kirim via WhatsApp atau Email.</p>
+
+              <!-- Quick Topic Chips -->
+              <div class="topic-chips" role="group" aria-label="Template subjek pesan">
+                <button type="button" class="topic-chip" data-subject="Kolaborasi Proyek Web / Python">Kolaborasi Proyek</button>
+                <button type="button" class="topic-chip" data-subject="Diskusi Kuliah Teknik Informatika">Diskusi IT / Kuliah</button>
+                <button type="button" class="topic-chip" data-subject="Undangan Kepanitiaan / Desain Canva">Desain &amp; Organisasi</button>
+                <button type="button" class="topic-chip" data-subject="Halo Jose, ingin berkenalan">Sapa Saja</button>
+              </div>
+
+              <form id="quickMessageForm">
+                <!-- Security Honeypot Anti-Bot Shield (Tersembunyi dari user) -->
+                <div style="display:none !important;" aria-hidden="true">
+                  <input type="text" id="sec_hp_field" name="sec_hp_field" tabindex="-1" autocomplete="off">
+                </div>
+                <div class="form-group">
+                  <label for="senderName">Nama Anda</label>
+                  <div class="input-wrapper">
+                    <i class="fa-solid fa-user input-icon"></i>
+                    <input type="text" id="senderName" placeholder="Contoh: Rian Pratama" maxlength="80" required>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="messageSubject">Subjek / Topik</label>
+                  <div class="input-wrapper">
+                    <i class="fa-solid fa-tag input-icon"></i>
+                    <input type="text" id="messageSubject" placeholder="Contoh: Tawaran Kolaborasi Proyek Web" maxlength="120" required>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <div class="label-with-counter">
+                    <label for="senderMessage">Isi Pesan</label>
+                    <span class="char-counter" id="msgCharCounter">0 / 500</span>
+                  </div>
+                  <div class="input-wrapper textarea-wrapper">
+                    <i class="fa-solid fa-comment-dots input-icon"></i>
+                    <textarea id="senderMessage" rows="4" maxlength="500" placeholder="Tuliskan pesan atau pertanyaan Anda di sini..." required></textarea>
+                  </div>
+                </div>
+
+                <!-- Live Message Preview -->
+                <div class="message-preview-box">
+                  <div class="preview-header">
+                    <span><i class="fa-regular fa-eye"></i> Pratinjau Pesan</span>
+                    <span class="preview-status">Siap dikirim</span>
+                  </div>
+                  <pre id="liveMessagePreview" class="preview-body">Halo Jose Amando,
+Saya: [Nama Anda]
+Subjek: [Subjek / Topik]
+Pesan: ...</pre>
+                </div>
+
+                <div class="form-btn-group">
+                  <button type="button" id="btnSendWA" class="btn btn-sea">
+                    <i class="fa-brands fa-whatsapp"></i> Kirim via WhatsApp
+                  </button>
+                  <button type="button" id="btnSendEmail" class="btn btn-primary">
+                    <i class="fa-solid fa-envelope"></i> Kirim via Email
+                  </button>
+                </div>
+              </form>
+            </div>
           </div>
         </div>
       </div>
+    </section>
+  </main>
+
+  <!-- Interactive Project Demo Modal (Native Dialog) -->
+  <dialog id="projectDemoModal" class="custom-dialog" aria-labelledby="demoModalTitle">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div>
+          <span class="dialog-badge" id="demoModalBadge">Demo Interaktif</span>
+          <h3 id="demoModalTitle">Simulasi Proyek</h3>
+        </div>
+        <button type="button" class="dialog-close-btn" id="closeDemoModalBtn" aria-label="Tutup jendela demo">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="dialog-body" id="demoModalBody">
+        <!-- Populated dynamically per project -->
+      </div>
     </div>
-  </section>
+  </dialog>
+
+  <!-- Gallery Lightbox Modal (Native Dialog) -->
+  <dialog id="galleryLightbox" class="custom-dialog lightbox-dialog" aria-labelledby="lightboxCaption">
+    <div class="lightbox-shell">
+      <div class="lightbox-topbar">
+        <span id="lightboxCaption">Dokumentasi Kegiatan</span>
+        <button type="button" class="dialog-close-btn" id="closeLightboxBtn" aria-label="Tutup galeri foto">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-nav-btn" id="lightboxPrevBtn" aria-label="Foto sebelumnya">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <img id="lightboxImg" src="assets/images/futsal.jpg" alt="Pratinjau foto dokumentasi">
+        <button type="button" class="lightbox-nav-btn" id="lightboxNextBtn" aria-label="Foto berikutnya">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+      <div class="lightbox-dots" id="lightboxDots"></div>
+    </div>
+  </dialog>
 
   <!-- Footer -->
   <footer class="footer">
@@ -1001,7 +1277,15 @@
           <span class="brand-badge">JT</span>
           <span class="brand-text">Jose Amando Tarigan</span>
         </a>
-        <p>Mahasiswa D3 Teknik Informatika Universitas Sumatera Utara & Pegiat Media Kreatif.</p>
+        <p>Mahasiswa D3 Teknik Informatika Universitas Sumatera Utara &amp; Pegiat Media Kreatif.</p>
+        <div class="palette-strip" title="Palet Warna Web: Sky Blue, Steel Blue, Cadet Blue, Dark Turquoise, Light Sea Green">
+          <span class="palette-label">Palet Warna:</span>
+          <button type="button" class="swatch-dot copy-btn" data-copy="#87CEEB" style="background-color: #87CEEB;" aria-label="Salin warna #87CEEB"></button>
+          <button type="button" class="swatch-dot copy-btn" data-copy="#4682B4" style="background-color: #4682B4;" aria-label="Salin warna #4682B4"></button>
+          <button type="button" class="swatch-dot copy-btn" data-copy="#5F9EA0" style="background-color: #5F9EA0;" aria-label="Salin warna #5F9EA0"></button>
+          <button type="button" class="swatch-dot copy-btn" data-copy="#00CED1" style="background-color: #00CED1;" aria-label="Salin warna #00CED1"></button>
+          <button type="button" class="swatch-dot copy-btn" data-copy="#20B2AA" style="background-color: #20B2AA;" aria-label="Salin warna #20B2AA"></button>
+        </div>
       </div>
 
       <div class="footer-socials">
@@ -1011,15 +1295,15 @@
         <a href="https://wa.me/6282184095954" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
       </div>
     </div>
-    
+
     <div class="footer-bottom">
       <div class="container bottom-content">
-        <p>© 2026 Jose Amando Tarigan. Dibuat dengan dedikasi & dirancang untuk GitHub Pages.</p>
-        <div class="security-badge" title="Koneksi terenkripsi HTTPS SSL/TLS & Proteksi Web Security Shield aktif">
-          <i class="fa-solid fa-shield-halved" style="color: #48cae4;"></i>
+        <p>&copy; 2026 Jose Amando Tarigan. Dirancang mandiri &amp; dihosting di GitHub Pages.</p>
+        <div class="security-badge" title="Koneksi terenkripsi HTTPS SSL/TLS &amp; Proteksi Web Security Shield aktif">
+          <i class="fa-solid fa-shield-halved"></i>
           <span>HTTPS Enforced &bull; XSS Shield Protected</span>
         </div>
-        <a href="#home" class="scroll-top-btn" id="scrollTopBtn" title="Kembali ke atas">
+        <a href="#home" class="scroll-top-btn" id="scrollTopBtn" title="Kembali ke atas" aria-label="Kembali ke atas">
           <i class="fa-solid fa-arrow-up"></i>
         </a>
       </div>
@@ -1027,10 +1311,9 @@
   </footer>
 
   <!-- Notification Toast -->
-  <div id="toast" class="toast">Teks berhasil disalin!</div>
+  <div id="toast" class="toast" role="status" aria-live="polite">Teks berhasil disalin!</div>
 
   <!-- Scripts -->
   <script src="script.js"></script>
 </body>
 </html>
-

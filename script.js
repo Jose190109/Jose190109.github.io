@@ -1,257 +1,39 @@
-/**
- * Portofolio Jose Amando Tarigan
- * JavaScript Interactivity & Visual Effects
- */
-
 document.addEventListener('DOMContentLoaded', () => {
-  // 0. Inisialisasi Sistem Keamanan (HTTPS Enforcer & Anti-Clickjacking)
   initSecurityShield();
-
-  // 1. Inisialisasi Efek Canvas Bintang Malam (Starfield)
-  initStarfield();
-
-  // 2. Inisialisasi Efek Ketik (Typing Text Effect)
-  initTypingEffect();
-
-  // 3. Navbar Sticky & Scroll Spy
+  initThemeToggle();
   initNavbar();
-
-  // 4. Filter Kategori Keahlian (Skills Filter)
-  initSkillsFilter();
-
-  // 5. Salin Teks ke Clipboard (Copy Buttons)
+  initScrollProgress();
+  initTypingEffect();
+  initProfileCardTabs();
+  initMedanClock();
+  initScrollRevealAndBars();
+  initExperienceInteractions();
+  initSkillsExplorer();
+  initProjectDemos();
+  initImageFallbacks();
+  initDocumentationGallery();
   initCopyButtons();
-
-  // 6. Formulir Pengiriman Pesan Cepat (WA & Email)
   initContactForm();
-
-  // 7. Tombol Scroll ke Atas
   initScrollTop();
+
+  const printBtn = document.getElementById('btnPrintCV');
+  if (printBtn) {
+    printBtn.addEventListener('click', () => window.print());
+  }
 });
 
-/* ==========================================================
-   1. STARFIELD ANIMATION
-   ========================================================== */
-function initStarfield() {
-  const canvas = document.getElementById('starfield');
-  if (!canvas) return;
-
-  const ctx = canvas.getContext('2d');
-  let stars = [];
-  const numStars = window.innerWidth < 768 ? 60 : 120;
-
-  function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    createStars();
-  }
-
-  function createStars() {
-    stars = [];
-    for (let i = 0; i < numStars; i++) {
-      stars.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        size: Math.random() * 1.8 + 0.4,
-        alpha: Math.random(),
-        speed: Math.random() * 0.02 + 0.005,
-        increasing: Math.random() > 0.5
-      });
-    }
-  }
-
-  function render() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    stars.forEach(star => {
-      // Kelap-kelip lembut
-      if (star.increasing) {
-        star.alpha += star.speed;
-        if (star.alpha >= 1) star.increasing = false;
-      } else {
-        star.alpha -= star.speed;
-        if (star.alpha <= 0.1) star.increasing = true;
-      }
-
-      ctx.beginPath();
-      ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(180, 235, 255, ${star.alpha * 0.8})`;
-      ctx.shadowBlur = star.size * 3;
-      ctx.shadowColor = '#72efdd';
-      ctx.fill();
-    });
-
-    requestAnimationFrame(render);
-  }
-
-  window.addEventListener('resize', resizeCanvas);
-  resizeCanvas();
-  render();
-}
-
-/* ==========================================================
-   2. TYPING EFFECT (Animasi Teks Berputar)
-   ========================================================== */
-function initTypingEffect() {
-  const typingElement = document.getElementById('typing-text');
-  if (!typingElement) return;
-
-  const words = [
-    'Media Kreatif',
-    'Mahasiswa D3 Teknik Informatika USU',
-    'Tech & Programming Enthusiast',
-    'Organisatoris & Pemimpin Remaja'
-  ];
-
-  let wordIndex = 0;
-  let charIndex = 0;
-  let isDeleting = false;
-  let typingDelay = 120;
-
-  function type() {
-    const currentWord = words[wordIndex];
-
-    if (isDeleting) {
-      typingElement.textContent = currentWord.substring(0, charIndex - 1);
-      charIndex--;
-      typingDelay = 60;
-    } else {
-      typingElement.textContent = currentWord.substring(0, charIndex + 1);
-      charIndex++;
-      typingDelay = 120;
-    }
-
-    if (!isDeleting && charIndex === currentWord.length) {
-      isDeleting = true;
-      typingDelay = 1800; // Diam sejenak saat teks selesai
-    } else if (isDeleting && charIndex === 0) {
-      isDeleting = false;
-      wordIndex = (wordIndex + 1) % words.length;
-      typingDelay = 400;
-    }
-
-    setTimeout(type, typingDelay);
-  }
-
-  type();
-}
-
-/* ==========================================================
-   3. NAVBAR BEHAVIOR & SCROLL SPY
-   ========================================================== */
-function initNavbar() {
-  const navbarWrapper = document.querySelector('.navbar-wrapper');
-  const menuToggle = document.getElementById('menuToggle');
-  const navMenu = document.getElementById('navMenu');
-  const navLinks = document.querySelectorAll('.nav-link');
-  const sections = document.querySelectorAll('section');
-
-  // Sticky navbar dengan background blur saat scroll
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 40) {
-      navbarWrapper.classList.add('scrolled');
-    } else {
-      navbarWrapper.classList.remove('scrolled');
-    }
-
-    // Scroll spy
-    let current = '';
-    const scrollPosition = window.pageYOffset + 180;
-
-    sections.forEach(section => {
-      const sectionTop = section.offsetTop;
-      const sectionHeight = section.offsetHeight;
-      if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-        current = section.getAttribute('id');
-      }
-    });
-
-    navLinks.forEach(link => {
-      link.classList.remove('active');
-      if (link.getAttribute('href') === `#${current}`) {
-        link.classList.add('active');
-      }
-    });
-  });
-
-  // Mobile menu toggle
-  if (menuToggle && navMenu) {
-    menuToggle.addEventListener('click', () => {
-      navMenu.classList.toggle('open');
-      const icon = menuToggle.querySelector('i');
-      if (navMenu.classList.contains('open')) {
-        icon.classList.remove('fa-bars');
-        icon.classList.add('fa-xmark');
-      } else {
-        icon.classList.remove('fa-xmark');
-        icon.classList.add('fa-bars');
-      }
-    });
-
-    // Tutup menu saat salah satu link diklik
-    navLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        navMenu.classList.remove('open');
-        const icon = menuToggle.querySelector('i');
-        if (icon) {
-          icon.classList.remove('fa-xmark');
-          icon.classList.add('fa-bars');
-        }
-      });
-    });
-  }
-}
-
-/* ==========================================================
-   4. SKILLS FILTERING
-   ========================================================== */
-function initSkillsFilter() {
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const skillCards = document.querySelectorAll('.skill-card');
-
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      // Hapus active dari semua tombol
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      const filterValue = btn.getAttribute('data-filter');
-
-      skillCards.forEach(card => {
-        const category = card.getAttribute('data-category');
-        if (filterValue === 'all' || category === filterValue) {
-          card.style.display = 'flex';
-          setTimeout(() => {
-            card.style.opacity = '1';
-            card.style.transform = 'translateY(0)';
-          }, 10);
-        } else {
-          card.style.opacity = '0';
-          card.style.transform = 'translateY(10px)';
-          setTimeout(() => {
-            card.style.display = 'none';
-          }, 250);
-        }
-      });
-    });
-  });
-}
-
-/* ==========================================================
-   0. WEB SECURITY SHIELD (HTTPS, XSS Sanitizer, Bot & Rate Limit)
-   ========================================================== */
+/* ============================================================
+   1. Security Shield
+   ============================================================ */
 const SecurityShield = {
-  // 1. Enforce HTTPS (Paksa sambungan aman pada lingkungan online)
-  enforceHTTPS: function() {
+  enforceHTTPS() {
     const isLocalhost = ['localhost', '127.0.0.1', '::1', ''].includes(window.location.hostname);
     if (window.location.protocol === 'http:' && !isLocalhost) {
-      console.warn('[Security Shield] Mengalihkan otomatis ke sambungan aman HTTPS...');
       window.location.replace(window.location.href.replace('http:', 'https:'));
     }
   },
 
-  // 2. Anti-Clickjacking / Frame Buster
-  preventFraming: function() {
+  preventFraming() {
     try {
       if (window.top !== window.self) {
         window.top.location = window.self.location;
@@ -261,18 +43,16 @@ const SecurityShield = {
     }
   },
 
-  // 3. Sanitasi Input dari Tag & Skrip Berbahaya
-  sanitize: function(str) {
+  sanitize(str) {
     if (typeof str !== 'string') return '';
     return str
-      .replace(/<[^>]*>/g, '') // Hapus tag HTML
-      .replace(/javascript:/gi, '') // Hapus URI skrip
-      .replace(/on\w+\s*=/gi, '') // Hapus atribut handler inline
+      .replace(/<[^>]*>/g, '')
+      .replace(/javascript:/gi, '')
+      .replace(/on\w+\s*=/gi, '')
       .trim();
   },
 
-  // 4. Deteksi Pola Ancaman (XSS / SQLi / Malicious Injection)
-  detectThreat: function(str) {
+  detectThreat(str) {
     if (!str) return false;
     const dangerousPatterns = [
       /<script[\s\S]*?>[\s\S]*?<\/script>/gi,
@@ -287,12 +67,11 @@ const SecurityShield = {
     return dangerousPatterns.some(pattern => pattern.test(str));
   },
 
-  // 5. Client-Side Rate Limiter (Anti-Flooding / Anti-Spam)
   submissions: [],
   maxSubmissions: 3,
-  timeWindowMs: 60000, // 60 detik
+  timeWindowMs: 60000,
 
-  checkRateLimit: function() {
+  checkRateLimit() {
     const now = Date.now();
     this.submissions = this.submissions.filter(t => now - t < this.timeWindowMs);
     if (this.submissions.length >= this.maxSubmissions) {
@@ -303,8 +82,7 @@ const SecurityShield = {
     return { allowed: true };
   },
 
-  // 6. Bot Honeypot Verifier
-  isBotDetected: function() {
+  isBotDetected() {
     const hp = document.getElementById('sec_hp_field');
     return hp && hp.value.trim().length > 0;
   }
@@ -315,58 +93,828 @@ function initSecurityShield() {
   SecurityShield.preventFraming();
 }
 
-/* ==========================================================
-   GLOBAL TOAST NOTIFICATION
-   ========================================================== */
+let toastTimer = null;
 function showToast(message) {
   const toast = document.getElementById('toast');
   if (!toast) return;
   toast.textContent = message;
   toast.classList.add('show');
-  setTimeout(() => {
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
     toast.classList.remove('show');
-  }, 3000);
+  }, 2800);
 }
 
-/* ==========================================================
-   5. COPY TO CLIPBOARD & TOAST
-   ========================================================== */
-function initCopyButtons() {
-  const copyButtons = document.querySelectorAll('.copy-btn');
+/* ============================================================
+   2. Theme Toggle (Light Sky & Steel / Deep Steel Dark)
+   ============================================================ */
+function initThemeToggle() {
+  const root = document.documentElement;
+  const btn = document.getElementById('themeToggleBtn');
+  const icon = document.getElementById('themeToggleIcon');
+  const label = document.getElementById('themeToggleLabel');
 
-  copyButtons.forEach(btn => {
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    if (icon) {
+      icon.className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+    }
+    if (label) {
+      label.textContent = theme === 'dark' ? 'Siang' : 'Malam';
+    }
+  }
+
+  let savedTheme = 'light';
+  try {
+    const stored = localStorage.getItem('jose-portfolio-theme');
+    if (stored === 'dark' || stored === 'light') {
+      savedTheme = stored;
+    }
+  } catch (e) {}
+  applyTheme(savedTheme);
+
+  if (btn) {
     btn.addEventListener('click', () => {
-      const textToCopy = btn.getAttribute('data-copy');
-      if (textToCopy) {
-        navigator.clipboard.writeText(textToCopy).then(() => {
-          showToast(`Berhasil disalin: ${textToCopy}`);
-        }).catch(() => {
-          showToast('Gagal menyalin teks');
-        });
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try {
+        localStorage.setItem('jose-portfolio-theme', next);
+      } catch (e) {}
+      showToast(next === 'dark' ? 'Mode Malam (Deep Steel) aktif' : 'Mode Siang (Sky & Steel) aktif');
+    });
+  }
+}
+
+/* ============================================================
+   3. Navbar, Scroll Spy & Progress Bar
+   ============================================================ */
+function initScrollProgress() {
+  const bar = document.getElementById('scrollProgressBar');
+  if (!bar) return;
+
+  function updateProgress() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const percent = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+    bar.style.width = `${percent}%`;
+  }
+
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+}
+
+function initNavbar() {
+  const navbarWrapper = document.querySelector('.navbar-wrapper');
+  const menuToggle = document.getElementById('menuToggle');
+  const navMenu = document.getElementById('navMenu');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = document.querySelectorAll('section');
+
+  function onScroll() {
+    if (navbarWrapper) {
+      navbarWrapper.classList.toggle('scrolled', window.scrollY > 40);
+    }
+
+    let current = '';
+    const scrollPosition = window.pageYOffset + 180;
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop;
+      const sectionHeight = section.offsetHeight;
+      if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+        current = section.getAttribute('id') || '';
+      }
+    });
+
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+    });
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  if (menuToggle && navMenu) {
+    const setMenuOpen = (isOpen) => {
+      navMenu.classList.toggle('open', isOpen);
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      const icon = menuToggle.querySelector('i');
+      if (icon) {
+        icon.classList.toggle('fa-bars', !isOpen);
+        icon.classList.toggle('fa-xmark', isOpen);
+      }
+    };
+
+    menuToggle.addEventListener('click', () => {
+      setMenuOpen(!navMenu.classList.contains('open'));
+    });
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => setMenuOpen(false));
+    });
+  }
+}
+
+/* ============================================================
+   4. Hero Typing Effect + Interactive Focus Chips
+   ============================================================ */
+function initTypingEffect() {
+  const typingElement = document.getElementById('typing-text');
+  const cycleBtn = document.getElementById('focusCycleBtn');
+  const focusChips = document.querySelectorAll('.focus-chip');
+  if (!typingElement) return;
+
+  const words = [
+    'Media Kreatif',
+    'Mahasiswa D3 Teknik Informatika USU',
+    'Tech & Programming Enthusiast',
+    'Organisatoris & Pemimpin Remaja'
+  ];
+
+  let wordIndex = 0;
+  let charIndex = words[0].length;
+  let isDeleting = false;
+  let typingTimer = null;
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function syncFocusChips(idx) {
+    focusChips.forEach(chip => {
+      const chipIdx = Number(chip.getAttribute('data-focus-index'));
+      chip.classList.toggle('active', chipIdx === idx);
+    });
+  }
+
+  function jumpToWord(idx) {
+    clearTimeout(typingTimer);
+    wordIndex = idx % words.length;
+    const targetWord = words[wordIndex];
+    typingElement.textContent = targetWord;
+    charIndex = targetWord.length;
+    isDeleting = true;
+    syncFocusChips(wordIndex);
+
+    if (!prefersReducedMotion) {
+      typingTimer = setTimeout(typeLoop, 2200);
+    }
+  }
+
+  function typeLoop() {
+    const currentWord = words[wordIndex];
+    let delay = isDeleting ? 50 : 105;
+
+    if (isDeleting) {
+      charIndex = Math.max(0, charIndex - 1);
+      typingElement.textContent = currentWord.substring(0, charIndex);
+    } else {
+      charIndex = Math.min(currentWord.length, charIndex + 1);
+      typingElement.textContent = currentWord.substring(0, charIndex);
+    }
+
+    if (!isDeleting && charIndex === currentWord.length) {
+      isDeleting = true;
+      delay = 1800;
+    } else if (isDeleting && charIndex === 0) {
+      isDeleting = false;
+      wordIndex = (wordIndex + 1) % words.length;
+      syncFocusChips(wordIndex);
+      delay = 360;
+    }
+
+    typingTimer = setTimeout(typeLoop, delay);
+  }
+
+  focusChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      const idx = Number(chip.getAttribute('data-focus-index')) || 0;
+      jumpToWord(idx);
+    });
+  });
+
+  if (cycleBtn) {
+    cycleBtn.addEventListener('click', () => {
+      jumpToWord((wordIndex + 1) % words.length);
+    });
+  }
+
+  syncFocusChips(0);
+  if (!prefersReducedMotion) {
+    isDeleting = true;
+    typingTimer = setTimeout(typeLoop, 1800);
+  }
+}
+
+/* ============================================================
+   5. Hero Student / Dev ID Card Tabs & Medan Clock
+   ============================================================ */
+function initProfileCardTabs() {
+  const tabs = document.querySelectorAll('.profile-tab');
+  const photoPanel = document.getElementById('profilePanelPhoto');
+  const cardPanel = document.getElementById('profilePanelCard');
+  if (!tabs.length || !photoPanel || !cardPanel) return;
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.getAttribute('data-profile-tab');
+      tabs.forEach(t => {
+        const active = t === tab;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+
+      const showPhoto = target === 'photo';
+      photoPanel.hidden = !showPhoto;
+      cardPanel.hidden = showPhoto;
+    });
+  });
+}
+
+function initMedanClock() {
+  const clockEl = document.getElementById('medanClock');
+  if (!clockEl) return;
+
+  function updateClock() {
+    try {
+      const formatted = new Intl.DateTimeFormat('id-ID', {
+        timeZone: 'Asia/Jakarta',
+        hour: '2-digit',
+        minute: '2-digit'
+      }).format(new Date());
+      clockEl.textContent = `${formatted} WIB`;
+    } catch (e) {
+      clockEl.textContent = 'WIB (Medan)';
+    }
+  }
+
+  updateClock();
+  setInterval(updateClock, 30000);
+}
+
+/* ============================================================
+   6. Scroll Reveal & Language Progress Bars
+   ============================================================ */
+function initScrollRevealAndBars() {
+  const progressFills = document.querySelectorAll('.progress-fill[data-width]');
+  const revealTargets = document.querySelectorAll('.tactile-card, .timeline-item');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    progressFills.forEach(fill => {
+      fill.style.width = `${fill.getAttribute('data-width')}%`;
+    });
+    return;
+  }
+
+  revealTargets.forEach(el => el.classList.add('reveal-ready'));
+
+  const cardObserver = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  revealTargets.forEach(el => cardObserver.observe(el));
+
+  const barObserver = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const targetWidth = entry.target.getAttribute('data-width');
+        entry.target.style.width = `${targetWidth}%`;
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.35 });
+
+  progressFills.forEach(fill => barObserver.observe(fill));
+}
+
+/* ============================================================
+   7. Organization Experience Stepper & Reflection Notes
+   ============================================================ */
+function initExperienceInteractions() {
+  const stepBtns = document.querySelectorAll('.exp-step-btn');
+  const expCards = document.querySelectorAll('.exp-card[data-exp-period]');
+  const noteToggles = document.querySelectorAll('.exp-note-toggle');
+
+  stepBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-exp-target');
+      stepBtns.forEach(b => b.classList.toggle('active', b === btn));
+
+      expCards.forEach(card => {
+        const period = card.getAttribute('data-exp-period');
+        const dimmed = target !== 'all' && period !== target;
+        card.classList.toggle('is-dimmed', dimmed);
+      });
+    });
+  });
+
+  noteToggles.forEach(toggle => {
+    toggle.addEventListener('click', () => {
+      const noteBody = toggle.nextElementSibling;
+      if (!noteBody) return;
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      noteBody.hidden = expanded;
+    });
+  });
+}
+
+/* ============================================================
+   8. Skills Explorer (Search + Filter + Expandable Notes)
+   ============================================================ */
+function initSkillsExplorer() {
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const skillCards = document.querySelectorAll('.skill-card');
+  const searchInput = document.getElementById('skillSearchInput');
+  const emptyMsg = document.getElementById('skillsEmptyMsg');
+  let activeCategory = 'all';
+
+  function applyFilters() {
+    const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    let visibleCount = 0;
+
+    skillCards.forEach(card => {
+      const category = card.getAttribute('data-category');
+      const text = card.textContent.toLowerCase();
+      const matchesCategory = activeCategory === 'all' || category === activeCategory;
+      const matchesQuery = !query || text.includes(query);
+
+      if (matchesCategory && matchesQuery) {
+        card.style.display = 'flex';
+        visibleCount++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+
+    if (emptyMsg) {
+      emptyMsg.hidden = visibleCount > 0;
+    }
+  }
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCategory = btn.getAttribute('data-filter') || 'all';
+      applyFilters();
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener('input', applyFilters);
+  }
+
+  skillCards.forEach(card => {
+    const toggleNote = (event) => {
+      if (event.target.closest('a')) return;
+      const note = card.querySelector('.skill-note');
+      if (!note) return;
+      note.hidden = !note.hidden;
+    };
+
+    card.addEventListener('click', toggleNote);
+    card.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        toggleNote(event);
       }
     });
   });
 }
 
-/* ==========================================================
-   6. QUICK CONTACT FORM (Berlapis Keamanan Anti-Spam & Sanitasi)
-   ========================================================== */
+/* ============================================================
+   9. Interactive Project Sandbox Modal (<dialog>)
+   ============================================================ */
+function initProjectDemos() {
+  const modal = document.getElementById('projectDemoModal');
+  const modalTitle = document.getElementById('demoModalTitle');
+  const modalBadge = document.getElementById('demoModalBadge');
+  const modalBody = document.getElementById('demoModalBody');
+  const closeBtn = document.getElementById('closeDemoModalBtn');
+  const openBtns = document.querySelectorAll('.open-demo-btn');
+
+  if (!modal || !modalBody || !modalTitle || !modalBadge) return;
+
+  function closeModal() {
+    if (modal.open) modal.close();
+  }
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', closeModal);
+  }
+
+  modal.addEventListener('click', (event) => {
+    if (event.target === modal) closeModal();
+  });
+
+  function renderCashierDemo() {
+    modalBadge.textContent = 'Simulasi Python #1';
+    modalTitle.textContent = 'Sistem Kasir & Kalkulator Diskon';
+    modalBody.innerHTML = `
+      <p style="margin-bottom: 1rem;">Simulasi logika percabangan Python untuk menghitung diskon belanja bertingkat otomatis:</p>
+      <div class="demo-form-row">
+        <div class="demo-field">
+          <label for="cashierItemName">Nama Barang</label>
+          <input type="text" id="cashierItemName" value="Buku Algoritma & Python">
+        </div>
+        <div class="demo-field">
+          <label for="cashierPrice">Harga Satuan (Rp)</label>
+          <input type="number" id="cashierPrice" min="1000" step="1000" value="125000">
+        </div>
+        <div class="demo-field">
+          <label for="cashierQty">Jumlah</label>
+          <input type="number" id="cashierQty" min="1" max="100" value="2">
+        </div>
+        <div class="demo-field">
+          <label for="cashierMember">Status Pelanggan</label>
+          <select id="cashierMember">
+            <option value="non">Reguler (0% ekstra)</option>
+            <option value="member" selected>Member (+5% ekstra)</option>
+          </select>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" id="runCashierBtn">
+        <i class="fa-solid fa-play"></i> Hitung Struk Sekarang
+      </button>
+      <pre class="terminal-output" id="cashierTerminalOutput"></pre>
+    `;
+
+    const runBtn = document.getElementById('runCashierBtn');
+    const out = document.getElementById('cashierTerminalOutput');
+    const itemInput = document.getElementById('cashierItemName');
+    const priceInput = document.getElementById('cashierPrice');
+    const qtyInput = document.getElementById('cashierQty');
+    const memberSelect = document.getElementById('cashierMember');
+
+    function calculateReceipt() {
+      const item = SecurityShield.sanitize(itemInput.value) || 'Barang Belanja';
+      const price = Math.max(0, Number(priceInput.value) || 0);
+      const qty = Math.max(1, Number(qtyInput.value) || 1);
+      const isMember = memberSelect.value === 'member';
+      const subtotal = price * qty;
+
+      let tierPercent = 0;
+      if (subtotal >= 500000) tierPercent = 15;
+      else if (subtotal >= 200000) tierPercent = 10;
+      else if (subtotal >= 100000) tierPercent = 5;
+
+      const memberBonus = isMember ? 5 : 0;
+      const totalPercent = tierPercent + memberBonus;
+      const discountAmount = Math.round((subtotal * totalPercent) / 100);
+      const finalTotal = subtotal - discountAmount;
+
+      const fmt = (n) => `Rp ${n.toLocaleString('id-ID')}`;
+      out.textContent =
+`$ python3 kasir_diskon.py
+========================================
+Item         : ${item}
+Harga x Qty  : ${fmt(price)} x ${qty}
+Subtotal     : ${fmt(subtotal)}
+Diskon Belanja (${tierPercent}%) + Member (${memberBonus}%) = ${totalPercent}%
+Potongan     : -${fmt(discountAmount)}
+----------------------------------------
+TOTAL BAYAR  : ${fmt(finalTotal)}
+========================================`;
+    }
+
+    runBtn.addEventListener('click', calculateReceipt);
+    [itemInput, priceInput, qtyInput, memberSelect].forEach(el => el.addEventListener('input', calculateReceipt));
+    calculateReceipt();
+  }
+
+  function renderConverterDemo() {
+    modalBadge.textContent = 'Simulasi Python #2';
+    modalTitle.textContent = 'String & Numerical Converter Tool';
+    modalBody.innerHTML = `
+      <p style="margin-bottom: 1rem;">Ketik kata atau kalimat untuk menganalisis string dan mengonversi tiap karakter ke ASCII, Biner, serta Hexadesimal:</p>
+      <div class="demo-form-row">
+        <div class="demo-field">
+          <label for="convTextInput">Teks Masukan</label>
+          <input type="text" id="convTextInput" value="Jose USU" maxlength="32">
+        </div>
+        <div class="demo-field">
+          <label for="convSliceStart">Indeks Awal (Slice)</label>
+          <input type="number" id="convSliceStart" value="0" min="0" max="32">
+        </div>
+        <div class="demo-field">
+          <label for="convSliceEnd">Indeks Akhir (Slice)</label>
+          <input type="number" id="convSliceEnd" value="4" min="0" max="32">
+        </div>
+      </div>
+      <div class="converter-grid">
+        <div class="converter-stat"><span>len(teks)</span><strong id="statLen">0</strong></div>
+        <div class="converter-stat"><span>Huruf Vokal</span><strong id="statVowels">0</strong></div>
+        <div class="converter-stat"><span>teks[start:end]</span><strong id="statSlice">-</strong></div>
+      </div>
+      <pre class="terminal-output" id="convTerminalOutput"></pre>
+    `;
+
+    const textInput = document.getElementById('convTextInput');
+    const startInput = document.getElementById('convSliceStart');
+    const endInput = document.getElementById('convSliceEnd');
+    const statLen = document.getElementById('statLen');
+    const statVowels = document.getElementById('statVowels');
+    const statSlice = document.getElementById('statSlice');
+    const out = document.getElementById('convTerminalOutput');
+
+    function updateConverter() {
+      const val = textInput.value;
+      const start = Math.max(0, Number(startInput.value) || 0);
+      const end = Math.max(start, Number(endInput.value) || 0);
+
+      statLen.textContent = String(val.length);
+      const vowelMatches = val.match(/[aiueoAIUEO]/g);
+      statVowels.textContent = String(vowelMatches ? vowelMatches.length : 0);
+      statSlice.textContent = `"${val.slice(start, end)}"`;
+
+      if (!val) {
+        out.textContent = 'Masukkan minimal 1 karakter untuk melihat hasil konversi ASCII, Biner, dan Hex.';
+        return;
+      }
+
+      const lines = Array.from(val).slice(0, 12).map((ch, idx) => {
+        const code = ch.charCodeAt(0);
+        const bin = code.toString(2).padStart(8, '0');
+        const hex = code.toString(16).toUpperCase().padStart(2, '0');
+        return `[${idx}] '${ch}'  -> ASCII: ${String(code).padEnd(3, ' ')} | BIN: ${bin} | HEX: 0x${hex}`;
+      });
+
+      if (val.length > 12) {
+        lines.push(`... (${val.length - 12} karakter lainnya dipersingkat)`);
+      }
+
+      out.textContent = `$ python3 string_converter.py\n${lines.join('\n')}`;
+    }
+
+    [textInput, startInput, endInput].forEach(el => el.addEventListener('input', updateConverter));
+    updateConverter();
+  }
+
+  function renderDesignDemo() {
+    modalBadge.textContent = 'Studio Media Kreatif';
+    modalTitle.textContent = 'Eksplorasi Palet & Pratinjau Poster';
+    const swatches = [
+      { hex: '#87CEEB', name: 'Sky Blue' },
+      { hex: '#4682B4', name: 'Steel Blue' },
+      { hex: '#5F9EA0', name: 'Cadet Blue' },
+      { hex: '#00CED1', name: 'Dark Turquoise' },
+      { hex: '#20B2AA', name: 'Light Sea Green' }
+    ];
+
+    modalBody.innerHTML = `
+      <p style="margin-bottom: 0.75rem;">Klik salah satu swatch warna di bawah untuk menyalin kode HEX atau mengubah gradien poster:</p>
+      <div class="palette-studio-grid">
+        ${swatches.map(s => `
+          <button type="button" class="studio-swatch" data-hex="${s.hex}" data-name="${s.name}">
+            <span class="studio-swatch-color" style="background: ${s.hex};"></span>
+            <span class="studio-swatch-meta">${s.hex}<br>${s.name}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div class="demo-form-row">
+        <div class="demo-field">
+          <label for="posterHeadlineInput">Judul Poster Simulasi</label>
+          <input type="text" id="posterHeadlineInput" value="Ibadah & Pembinaan Remaja GBKP KM.8" maxlength="60">
+        </div>
+      </div>
+      <div class="poster-mockup" id="posterMockupPreview">
+        <div class="poster-mockup-inner">
+          <h4 id="posterPreviewHeading">Ibadah &amp; Pembinaan Remaja GBKP KM.8</h4>
+          <p>Desain Publikasi Media Kreatif &bull; Palet Biru Langit &amp; Toska</p>
+        </div>
+      </div>
+    `;
+
+    const mockup = document.getElementById('posterMockupPreview');
+    const headlineInput = document.getElementById('posterHeadlineInput');
+    const previewHeading = document.getElementById('posterPreviewHeading');
+
+    headlineInput.addEventListener('input', () => {
+      previewHeading.textContent = SecurityShield.sanitize(headlineInput.value) || 'Judul Poster Acara';
+    });
+
+    modalBody.querySelectorAll('.studio-swatch').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const hex = btn.getAttribute('data-hex');
+        const name = btn.getAttribute('data-name');
+        mockup.style.background = `linear-gradient(135deg, ${hex} 0%, #87CEEB 100%)`;
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(hex).catch(() => {});
+        }
+        showToast(`${name} (${hex}) diterapkan & disalin!`);
+      });
+    });
+  }
+
+  openBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const demo = btn.getAttribute('data-demo');
+      if (demo === 'cashier') renderCashierDemo();
+      else if (demo === 'converter') renderConverterDemo();
+      else if (demo === 'design') renderDesignDemo();
+      modal.showModal();
+    });
+  });
+}
+
+/* ============================================================
+   10. Image Fallbacks & Interactive Futsal Lightbox Gallery
+   ============================================================ */
+function initImageFallbacks() {
+  document.querySelectorAll('img[data-fallback-icon="true"]').forEach(img => {
+    const showFallback = () => {
+      img.style.display = 'none';
+      if (img.nextElementSibling) {
+        img.nextElementSibling.style.display = 'inline-flex';
+      }
+    };
+    img.addEventListener('error', showFallback);
+    if (img.complete && img.naturalWidth === 0) showFallback();
+  });
+
+  document.querySelectorAll('img[data-fallback-target]').forEach(img => {
+    const targetId = img.getAttribute('data-fallback-target');
+    const fallbackEl = targetId ? document.getElementById(targetId) : null;
+    if (!fallbackEl) return;
+
+    const showFallback = () => {
+      img.style.display = 'none';
+      fallbackEl.style.display = 'flex';
+    };
+    img.addEventListener('error', showFallback);
+    if (img.complete && img.naturalWidth === 0) showFallback();
+  });
+}
+
+function initDocumentationGallery() {
+  const mainImg = document.getElementById('docMainFutsalImg');
+  const thumbBtns = Array.from(document.querySelectorAll('.doc-thumb-btn'));
+  const prevBtn = document.getElementById('futsalPrevBtn');
+  const nextBtn = document.getElementById('futsalNextBtn');
+  const zoomBtn = document.getElementById('futsalZoomBtn');
+  const counterEl = document.getElementById('futsalPhotoCounter');
+
+  const lightbox = document.getElementById('galleryLightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxCaption = document.getElementById('lightboxCaption');
+  const lightboxDots = document.getElementById('lightboxDots');
+  const lbPrev = document.getElementById('lightboxPrevBtn');
+  const lbNext = document.getElementById('lightboxNextBtn');
+  const lbClose = document.getElementById('closeLightboxBtn');
+
+  if (!mainImg || !thumbBtns.length) return;
+
+  const slides = thumbBtns.map(btn => ({
+    src: btn.getAttribute('data-src'),
+    caption: btn.getAttribute('data-caption') || 'Dokumentasi Futsal'
+  }));
+  let currentIdx = 0;
+
+  function setSlide(index) {
+    currentIdx = (index + slides.length) % slides.length;
+    const activeSlide = slides[currentIdx];
+
+    mainImg.style.opacity = '0.35';
+    setTimeout(() => {
+      mainImg.src = activeSlide.src;
+      mainImg.style.opacity = '1';
+    }, 120);
+
+    thumbBtns.forEach((btn, i) => btn.classList.toggle('active', i === currentIdx));
+
+    if (counterEl) {
+      counterEl.textContent = ` Foto ${currentIdx + 1} / ${slides.length}`;
+      const icon = document.createElement('i');
+      icon.className = 'fa-solid fa-images';
+      counterEl.prepend(icon);
+    }
+
+    if (lightbox && lightbox.open && lightboxImg && lightboxCaption) {
+      lightboxImg.src = activeSlide.src;
+      lightboxCaption.textContent = activeSlide.caption;
+      if (lightboxDots) {
+        Array.from(lightboxDots.children).forEach((dot, i) => {
+          dot.classList.toggle('active', i === currentIdx);
+        });
+      }
+    }
+  }
+
+  thumbBtns.forEach((btn, i) => {
+    btn.addEventListener('click', () => setSlide(i));
+  });
+
+  if (prevBtn) prevBtn.addEventListener('click', () => setSlide(currentIdx - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => setSlide(currentIdx + 1));
+
+  function openLightbox() {
+    if (!lightbox || !lightboxImg || !lightboxCaption) return;
+    if (lightboxDots && !lightboxDots.children.length) {
+      slides.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'lightbox-dot';
+        dot.setAttribute('aria-label', `Foto ${i + 1}`);
+        dot.addEventListener('click', () => setSlide(i));
+        lightboxDots.appendChild(dot);
+      });
+    }
+    lightboxImg.src = slides[currentIdx].src;
+    lightboxCaption.textContent = slides[currentIdx].caption;
+    if (lightboxDots) {
+      Array.from(lightboxDots.children).forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentIdx);
+      });
+    }
+    lightbox.showModal();
+  }
+
+  if (zoomBtn) zoomBtn.addEventListener('click', openLightbox);
+  mainImg.style.cursor = 'zoom-in';
+  mainImg.addEventListener('click', openLightbox);
+
+  if (lightbox) {
+    if (lbClose) lbClose.addEventListener('click', () => lightbox.close());
+    if (lbPrev) lbPrev.addEventListener('click', () => setSlide(currentIdx - 1));
+    if (lbNext) lbNext.addEventListener('click', () => setSlide(currentIdx + 1));
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) lightbox.close();
+    });
+    lightbox.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') setSlide(currentIdx - 1);
+      if (event.key === 'ArrowRight') setSlide(currentIdx + 1);
+    });
+  }
+}
+
+/* ============================================================
+   11. Copy Buttons & Interactive Contact Form
+   ============================================================ */
+function initCopyButtons() {
+  const copyButtons = document.querySelectorAll('.copy-btn');
+  copyButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const textToCopy = btn.getAttribute('data-copy');
+      if (!textToCopy) return;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(textToCopy)
+          .then(() => showToast(`Berhasil disalin: ${textToCopy}`))
+          .catch(() => showToast('Gagal menyalin teks'));
+      } else {
+        showToast(`Salin manual: ${textToCopy}`);
+      }
+    });
+  });
+}
+
 function initContactForm() {
   const btnWA = document.getElementById('btnSendWA');
   const btnEmail = document.getElementById('btnSendEmail');
   const inputName = document.getElementById('senderName');
   const inputSubject = document.getElementById('messageSubject');
   const inputMsg = document.getElementById('senderMessage');
+  const charCounter = document.getElementById('msgCharCounter');
+  const previewEl = document.getElementById('liveMessagePreview');
+  const topicChips = document.querySelectorAll('.topic-chip');
+
+  function updatePreviewAndCounter() {
+    const name = SecurityShield.sanitize(inputName ? inputName.value : '') || '[Nama Anda]';
+    const subject = SecurityShield.sanitize(inputSubject ? inputSubject.value : '') || '[Subjek / Topik]';
+    const msg = SecurityShield.sanitize(inputMsg ? inputMsg.value : '') || '...';
+
+    if (charCounter && inputMsg) {
+      charCounter.textContent = `${inputMsg.value.length} / 500`;
+    }
+
+    if (previewEl) {
+      previewEl.textContent = `Halo Jose Amando,\nSaya: ${name}\nSubjek: ${subject}\nPesan: ${msg}`;
+    }
+  }
+
+  topicChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      topicChips.forEach(c => c.classList.toggle('active', c === chip));
+      if (inputSubject) {
+        inputSubject.value = chip.getAttribute('data-subject') || '';
+        updatePreviewAndCounter();
+      }
+    });
+  });
+
+  [inputName, inputSubject, inputMsg].forEach(el => {
+    if (el) el.addEventListener('input', updatePreviewAndCounter);
+  });
+  updatePreviewAndCounter();
 
   function validateInputs() {
-    // A. Periksa Honeypot (Perangkap Bot)
     if (SecurityShield.isBotDetected()) {
-      console.warn('[Security Shield] Form submission dibatalkan: Bot terdeteksi.');
       showToast('Pengiriman ditolak oleh sistem keamanan.');
       return null;
     }
 
-    // B. Periksa Batas Pengiriman (Rate Limiting)
     const rateCheck = SecurityShield.checkRateLimit();
     if (!rateCheck.allowed) {
       showToast(`Mohon tunggu ${rateCheck.waitSeconds} detik sebelum mengirim lagi.`);
@@ -382,24 +930,22 @@ function initContactForm() {
       return null;
     }
 
-    // C. Deteksi Payload Berbahaya / XSS Injection
-    if (SecurityShield.detectThreat(rawName) || 
-        SecurityShield.detectThreat(rawSubject) || 
-        SecurityShield.detectThreat(rawMessage)) {
+    if (
+      SecurityShield.detectThreat(rawName) ||
+      SecurityShield.detectThreat(rawSubject) ||
+      SecurityShield.detectThreat(rawMessage)
+    ) {
       showToast('Peringatan: Karakter berbahaya / skrip dicegat oleh Security Shield!');
-      console.warn('[Security Shield] Pola berbahaya terdeteksi dalam input form.');
       return null;
     }
 
-    // D. Sanitasi Karakter
-    const name = SecurityShield.sanitize(rawName);
-    const subject = SecurityShield.sanitize(rawSubject);
-    const message = SecurityShield.sanitize(rawMessage);
-
-    return { name, subject, message };
+    return {
+      name: SecurityShield.sanitize(rawName),
+      subject: SecurityShield.sanitize(rawSubject),
+      message: SecurityShield.sanitize(rawMessage)
+    };
   }
 
-  // Kirim via WhatsApp
   if (btnWA) {
     btnWA.addEventListener('click', () => {
       const data = validateInputs();
@@ -408,70 +954,37 @@ function initContactForm() {
       const waNumber = '6282184095954';
       const waText = `Halo Jose Amando,\n\nSaya: ${data.name}\nSubjek: ${data.subject}\n\nPesan:\n${data.message}`;
       const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(waText)}`;
-      window.open(waUrl, '_blank');
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
       showToast('Membuka WhatsApp terenkripsi...');
     });
   }
 
-  // Kirim via Email
   if (btnEmail) {
     btnEmail.addEventListener('click', () => {
       const data = validateInputs();
       if (!data) return;
 
       const emailTo = 'josetarigan29@gmail.com';
-      const mailtoUrl = `mailto:${emailTo}?subject=${encodeURIComponent(data.subject + ' - dari ' + data.name)}&body=${encodeURIComponent(data.message + '\n\nSalam,\n' + data.name)}`;
+      const mailtoUrl = `mailto:${emailTo}?subject=${encodeURIComponent(`${data.subject} - dari ${data.name}`)}&body=${encodeURIComponent(`${data.message}\n\nSalam,\n${data.name}`)}`;
       window.location.href = mailtoUrl;
       showToast('Membuka klien email...');
     });
   }
 }
 
-/* ==========================================================
-   7. SCROLL TO TOP BUTTON
-   ========================================================== */
+/* ============================================================
+   12. Scroll To Top Button
+   ============================================================ */
 function initScrollTop() {
   const scrollTopBtn = document.getElementById('scrollTopBtn');
   if (!scrollTopBtn) return;
 
   window.addEventListener('scroll', () => {
-    if (window.scrollY > 400) {
-      scrollTopBtn.style.opacity = '1';
-      scrollTopBtn.style.pointerEvents = 'auto';
-    } else {
-      scrollTopBtn.style.opacity = '0.5';
-    }
-  });
+    scrollTopBtn.style.opacity = window.scrollY > 400 ? '1' : '0.6';
+  }, { passive: true });
 
   scrollTopBtn.addEventListener('click', (e) => {
     e.preventDefault();
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 }
-
-/* ==========================================================
-   8. DOKUMENTASI GALLERY INTERACTION
-   ========================================================== */
-function switchFutsalImage(thumbElement, imageSrc) {
-  const mainImg = document.getElementById('docMainFutsalImg');
-  if (!mainImg) return;
-
-  // Efek transisi halus
-  mainImg.style.opacity = '0.3';
-  setTimeout(() => {
-    mainImg.src = imageSrc;
-    mainImg.style.opacity = '1';
-  }, 150);
-
-  // Perbarui status aktif thumbnail
-  const thumbs = document.querySelectorAll('.doc-thumb');
-  thumbs.forEach(t => t.classList.remove('active'));
-  if (thumbElement) {
-    thumbElement.classList.add('active');
-  }
-}
-
-
